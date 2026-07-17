@@ -11,6 +11,7 @@ public class DashSkill : MonoBehaviour
     [SerializeField, Min(0f)] private float dashCooldown = 1f;
     [SerializeField] private PlayerMove playerMove;
     [SerializeField] protected PlayerCurrent playerCurrent;
+    [SerializeField] private Animator animator;
 
     private Rigidbody2D body;
     private bool isDashSkillActive;
@@ -77,16 +78,26 @@ public class DashSkill : MonoBehaviour
     protected IEnumerator DashRoutine()
     {
         IsDashing = true;
+        animator.SetTrigger("Dash");
+
+        if (playerMove != null) playerMove.LockMovement();
+
         float endTime = Time.time + dashDuration;
         int direction = playerMove != null ? playerMove.FacingDirection : 1;
         float baseSpeed = playerMove != null ? playerMove.Speed : 0f;
 
-        while (Time.time < endTime)
+        try
         {
-            body.velocity = new Vector2(direction * (baseSpeed + speed), body.velocity.y);
-            yield return new WaitForFixedUpdate();
+            while (Time.time < endTime)
+            {
+                body.velocity = new Vector2(direction * (baseSpeed + speed), 0);
+                yield return new WaitForFixedUpdate();
+            }
         }
-
-        IsDashing = false;
+        finally
+        {
+            if (playerMove != null) playerMove.UnlockMovement();
+            IsDashing = false;
+        }
     }
 }
