@@ -6,6 +6,24 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/_Project/Scenes/Main/Title.unity
+    guid: 53fc58fc11dc356419c3493378ebb3a2
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/StreetMarket.unity
+    guid: 27a83cdc259809a4ab868cb8596c05f4
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/PondGarden.unity
+    guid: 5565c7329c247804b8154ce6847d3fd7
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/BanquetHall.unity
+    guid: a3e72e6f099af674da7e289e8330bc68
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/RoyalResidence.unity
+    guid: 5bd42e9db243d0e42866671b8fc36517
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/ThroneRoom.unity
+    guid: d2e7de8a224ad6d46acd8a71e7f5615c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/Ending.unity
+    guid: 73335341e45638e4d9cbac40950d3cb4
   m_configObjects: {}
