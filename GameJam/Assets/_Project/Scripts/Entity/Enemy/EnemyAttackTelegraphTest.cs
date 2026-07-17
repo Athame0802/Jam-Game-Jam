@@ -44,9 +44,10 @@ public abstract class EnemyAttackTelegraphTest : MonoBehaviour
     {
         isAttacking = true;
         IsEvadeWindowOpen = true;
-        animator?.SetTrigger("Attack");
+        animator.SetTrigger("PreAttack");
 
         yield return new WaitForSeconds(preAttackDelay);
+        animator?.SetTrigger("Attack");
 
         IsEvadeWindowOpen = false;
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
