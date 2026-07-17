@@ -50,6 +50,7 @@ GameObject:
   - component: {fileID: 8261549552143159173}
   - component: {fileID: 8326038925375676156}
   - component: {fileID: -7842213123002341691}
+  - component: {fileID: 8616060954655422392}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -308,6 +309,7 @@ MonoBehaviour:
   dashCooldown: 1
   playerMove: {fileID: 6948375514144757780}
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
+  animator: {fileID: 0}
 --- !u!114 &8326038925375676156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,6 +327,7 @@ MonoBehaviour:
   dashCooldown: 5
   playerMove: {fileID: 6948375514144757780}
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
+  animator: {fileID: 0}
   playerAttack: {fileID: 3637598594261063473}
   attackPosition: {fileID: 1481758073148951362}
   attackSize: {x: 1, y: 3}
@@ -350,6 +353,18 @@ MonoBehaviour:
   outlineColor: {r: 0, g: 0, b: 0, a: 1}
   thickness: 1
   includeDiagonals: 1
+--- !u!114 &8616060954655422392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155868734054578807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02a4972762ed4e9438664e74e97ff8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4207139702344246991
 GameObject:
   m_ObjectHideFlags: 0
