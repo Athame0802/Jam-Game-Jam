@@ -35,13 +35,15 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
     [SerializeField] private Sprite[] skillIcons = new Sprite[5];
 
     [Header("Layout")]
-    [SerializeField, Min(48f)] private float slotSize = 82f;
-    [SerializeField, Min(0f)] private float slotSpacing = 10f;
+    [SerializeField, Min(48f)] private float slotSize = 90f;
+    [SerializeField, Min(0f)] private float slotSpacing = 11f;
+    [SerializeField, Range(.55f, 1f)] private float passiveSlotScale = .74f;
+    [SerializeField, Min(0f)] private float passiveRowSpacing = 14f;
     [SerializeField] private Color slotColor = new Color(0.025f, 0.06f, 0.09f, 0.96f);
     [SerializeField] private Color borderColor = new Color(0.9f, 0.58f, 0.16f, 1f);
     [SerializeField] private Color cooldownColor = new Color(0.16f, 0.18f, 0.2f, 0.78f);
     [SerializeField] private Color passiveGlowColor = new Color(0.62f, 0.94f, 1f, 1f);
-    [SerializeField, Min(0.1f)] private float passiveSparkleSpeed = 2.8f;
+    [SerializeField, Min(0.1f)] private float passiveSparkleSpeed = 1.2f;
 
     private readonly List<Slot> slots = new List<Slot>();
     private RectTransform rootRect;
@@ -177,7 +179,7 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
 
         Outline passiveGlow = slotObject.AddComponent<Outline>();
         passiveGlow.effectColor = new Color(passiveGlowColor.r, passiveGlowColor.g, passiveGlowColor.b, 0f);
-        passiveGlow.effectDistance = new Vector2(4f, -4f);
+        passiveGlow.effectDistance = new Vector2(2.5f, -2.5f);
         passiveGlow.useGraphicAlpha = false;
         passiveGlow.enabled = false;
 
@@ -207,17 +209,17 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
         overlayImage.color = cooldownColor;
         overlayImage.raycastTarget = false;
 
-        Text cooldownText = CreateText("CooldownSeconds", iconRect, string.Empty, 30, FontStyle.Bold);
+        Text cooldownText = CreateText("CooldownSeconds", iconRect, string.Empty, 34, FontStyle.Bold);
         cooldownText.alignment = TextAnchor.MiddleCenter;
         cooldownText.color = Color.white;
         cooldownText.resizeTextForBestFit = true;
-        cooldownText.resizeTextMinSize = 16;
-        cooldownText.resizeTextMaxSize = 30;
+        cooldownText.resizeTextMinSize = 20;
+        cooldownText.resizeTextMaxSize = 34;
         Outline textOutline = cooldownText.gameObject.AddComponent<Outline>();
         textOutline.effectColor = new Color(0f, 0f, 0f, .9f);
         textOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
-        Text nameText = CreateText("Name", slotRect, displayName, 14, FontStyle.Bold);
+        Text nameText = CreateText("Name", slotRect, displayName, 15, FontStyle.Bold);
         RectTransform nameRect = nameText.rectTransform;
         nameRect.anchorMin = new Vector2(0f, 0f);
         nameRect.anchorMax = new Vector2(1f, 0f);
@@ -228,11 +230,11 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
         nameText.color = new Color(1f, .88f, .56f, 1f);
         nameText.resizeTextForBestFit = true;
         nameText.resizeTextMinSize = 10;
-        nameText.resizeTextMaxSize = 14;
+        nameText.resizeTextMaxSize = 15;
 
         if (!string.IsNullOrWhiteSpace(keyLabel))
         {
-            Text keyText = CreateText("Key", slotRect, keyLabel, 13, FontStyle.Bold);
+            Text keyText = CreateText("Key", slotRect, keyLabel, 14, FontStyle.Bold);
             RectTransform keyRect = keyText.rectTransform;
             keyRect.anchorMin = new Vector2(1f, 1f);
             keyRect.anchorMax = new Vector2(1f, 1f);
@@ -320,12 +322,12 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
         if (!slot.IsPassive || !slot.Root.activeSelf || slot.Border == null) return;
 
         float wave = (Mathf.Sin(Time.unscaledTime * passiveSparkleSpeed * Mathf.PI) + 1f) * .5f;
-        float sparkle = Mathf.Pow(wave, 4f);
+        float sparkle = Mathf.Lerp(.08f, .22f, wave);
         slot.Border.effectColor = Color.Lerp(borderColor, passiveGlowColor, sparkle);
 
         if (slot.PassiveGlow == null) return;
         Color glow = passiveGlowColor;
-        glow.a = Mathf.Lerp(.08f, .72f, sparkle);
+        glow.a = Mathf.Lerp(.03f, .16f, wave);
         slot.PassiveGlow.effectColor = glow;
     }
 
@@ -336,7 +338,8 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
 
     private void RefreshVisibility()
     {
-        int visibleIndex = 0;
+        int activeIndex = 0;
+        int passiveIndex = 0;
         for (int i = 0; i < slots.Count; i++)
         {
             Slot slot = slots[i];
@@ -346,10 +349,26 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
             if (!visible) continue;
 
             RectTransform rect = slot.Root.transform as RectTransform;
+            if (slot.IsPassive)
+            {
+                float passiveWidth = slotSize * passiveSlotScale;
+                float activeHeight = slotSize + 20f;
+                float passiveHeight = activeHeight * passiveSlotScale;
+                float passiveY = (activeHeight + passiveHeight) * .5f + passiveRowSpacing;
+
+                rect.localScale = new Vector3(passiveSlotScale, passiveSlotScale, 1f);
+                rect.anchoredPosition = new Vector2(
+                    -passiveWidth * .5f - passiveIndex * (passiveWidth + slotSpacing * .75f),
+                    passiveY);
+                passiveIndex++;
+                continue;
+            }
+
+            rect.localScale = Vector3.one;
             rect.anchoredPosition = new Vector2(
-                -slotSize * .5f - visibleIndex * (slotSize + slotSpacing),
+                -slotSize * .5f - activeIndex * (slotSize + slotSpacing),
                 0f);
-            visibleIndex++;
+            activeIndex++;
         }
     }
 }
