@@ -8,12 +8,15 @@ public sealed class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private int health = 100;
     [SerializeField, Min(0f)] private float invincibilityTime = 1f;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private DeathScreenUI deathScreen;
 
     private float invincibleUntil;
     private Color originalColor;
+    private bool isDead;
 
     public int MaxHealth => maxHealth;
     public bool IsInvincible => Time.time < invincibleUntil;
+    public bool IsDead => isDead;
     public int Health
     {
         get => health;
@@ -24,28 +27,77 @@ public sealed class PlayerHealth : MonoBehaviour, IDamageable
     {
         Health = health;
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (deathScreen == null) deathScreen = GetComponent<DeathScreenUI>();
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
     }
 
     /// <summary>무적 상태가 아닐 때 피해를 받고 체력이 0이면 외궁으로 이동합니다.</summary>
     public void TakeDamage(int damage)
     {
-        if (IsInvincible || damage <= 0) return;
+        if (isDead || IsInvincible || damage <= 0) return;
         DamagePopup.Show(transform.position, damage, new Color(1f, .3f, .3f, 1f));
         Health -= damage;
+        if (Health <= 0)
+        {
+            Die();
+            return;
+        }
+
         GrantInvincibility(invincibilityTime);
         StartCoroutine(DamageRoutine());
-        if (Health <= 0 && GameManager.Instance != null) GameManager.Instance.GoToLobby();
+    }
+
+    /// <summary>무적 상태와 관계없이 즉시 사망시킵니다. 낙사 판정에서 사용합니다.</summary>
+    public void Kill()
+    {
+        if (isDead) return;
+        Health = 0;
+        Die();
     }
 
     public void GrantInvincibility(float duration)
     {
-        if (duration <= 0f) return;
+        if (isDead || duration <= 0f) return;
         invincibleUntil = Mathf.Max(invincibleUntil, Time.time + duration);
     }
 
     /// <summary>최대 체력을 넘지 않는 범위에서 체력을 회복합니다.</summary>
-    public void Heal(int amount) => Health += Mathf.Max(0, amount);
+    public void Heal(int amount)
+    {
+        if (isDead) return;
+        Health += Mathf.Max(0, amount);
+    }
+
+    private void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+        StopAllCoroutines();
+
+        if (InputManager.Instance != null)
+            InputManager.Instance.SetGameplayInputEnabled(false);
+
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        if (body != null)
+        {
+            body.velocity = Vector2.zero;
+            body.simulated = false;
+        }
+
+        if (spriteRenderer != null)
+            spriteRenderer.color = new Color(0.42f, 0.64f, 0.78f, 0.7f);
+
+        if (deathScreen != null)
+        {
+            deathScreen.Show();
+            return;
+        }
+
+        if (InputManager.Instance != null)
+            InputManager.Instance.SetGameplayInputEnabled(true);
+        if (GameManager.Instance != null)
+            GameManager.Instance.GoToLobby();
+    }
 
     private IEnumerator DamageRoutine()
     {

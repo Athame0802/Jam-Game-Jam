@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 5906465732858241885}
   - component: {fileID: 6630030955396386864}
   - component: {fileID: 2665374060856333023}
+  - component: {fileID: 3796351842068837211}
   m_Layer: 0
   m_Name: DestinationPoint
   m_TagString: Untagged
@@ -178,7 +179,31 @@ MonoBehaviour:
   spriteSize: {x: 1, y: 1}
   onInteract:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3796351842068837211}
+        m_TargetAssemblyTypeName: StageExit, Assembly-CSharp
+        m_MethodName: LoadNextStage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3796351842068837211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3352898662575641549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eac2d64fa36e44f59dcc53974e4e06e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1 &4471512934564957848
 GameObject:
   m_ObjectHideFlags: 0

@@ -30,21 +30,14 @@ public sealed class GameManager : MonoBehaviour
     public void LoadNextStage()
     {
         Scene activeScene = SceneManager.GetActiveScene();
-        int currentIndex = activeScene.buildIndex;
+        int sceneCount = SceneManager.sceneCountInBuildSettings;
 
-        // 편집기에서 씬을 직접 열었을 때 buildIndex가 -1로 반환되는 경우를 보완합니다.
-        if (currentIndex < 0 || currentIndex >= SceneManager.sceneCountInBuildSettings)
-        {
-            currentIndex = -1;
-            for (int index = 0; index < SceneManager.sceneCountInBuildSettings; index++)
-            {
-                if (SceneUtility.GetScenePathByBuildIndex(index) != activeScene.path)
-                    continue;
+        // Scene.buildIndex가 에디터의 이전 상태를 가리키는 경우가 있어
+        // 현재 씬의 실제 경로를 기준으로 Build Settings 인덱스를 다시 찾습니다.
+        int currentIndex = SceneUtility.GetBuildIndexByScenePath(activeScene.path);
 
-                currentIndex = index;
-                break;
-            }
-        }
+        if (currentIndex < 0 && activeScene.buildIndex >= 0 && activeScene.buildIndex < sceneCount)
+            currentIndex = activeScene.buildIndex;
 
         if (currentIndex < 0)
         {
@@ -53,9 +46,16 @@ public sealed class GameManager : MonoBehaviour
         }
 
         int nextIndex = currentIndex + 1;
-        if (nextIndex < SceneManager.sceneCountInBuildSettings)
-            SceneManager.LoadScene(nextIndex);
-        else
-            Debug.LogWarning("다음 스테이지가 Build Settings에 없습니다.");
+        if (nextIndex >= sceneCount)
+        {
+            Debug.LogWarning(
+                $"다음 스테이지가 Build Settings에 없습니다. " +
+                $"현재 씬: {activeScene.name} ({currentIndex}), 등록된 씬 수: {sceneCount}");
+            return;
+        }
+
+        string nextScenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
+        Debug.Log($"스테이지 이동: {activeScene.name} ({currentIndex}) -> {nextScenePath} ({nextIndex})");
+        SceneManager.LoadScene(nextIndex);
     }
 }
