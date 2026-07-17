@@ -73,6 +73,7 @@ public sealed class PlayerHealth : MonoBehaviour, IDamageable
         if (isDead) return;
         isDead = true;
         StopAllCoroutines();
+        SoundManager.TryPlay(Sound.PlayerDeath);
 
         if (InputManager.Instance != null)
             InputManager.Instance.SetGameplayInputEnabled(false);

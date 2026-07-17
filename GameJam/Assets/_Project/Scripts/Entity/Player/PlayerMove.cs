@@ -23,6 +23,7 @@ public sealed class PlayerMove : MonoBehaviour
     private Rigidbody2D body;
     private float initialScaleX;
     private bool isBackstepping;
+    private bool wasGrounded;
     private int movementLockCount;
 
     public float Speed { get => speed; private set => speed = value; }
@@ -60,6 +61,8 @@ public sealed class PlayerMove : MonoBehaviour
             InputManager.Instance.JumpPressed += Jump;
             InputManager.Instance.JumpReleased += OnJumpReleased;
         }
+
+        wasGrounded = IsGrounded();
     }
 
     private void OnDisable()
@@ -82,7 +85,12 @@ public sealed class PlayerMove : MonoBehaviour
             if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
         }
 
-        if (IsGrounded())
+        bool grounded = IsGrounded();
+        if (grounded && !wasGrounded)
+            SoundManager.TryPlay(Sound.PlayerLand, .85f);
+
+        wasGrounded = grounded;
+        if (grounded)
         {
             currentAdditionalJumpCount = additionalJumpCount;
             body.gravityScale = 1f;
@@ -122,9 +130,13 @@ public sealed class PlayerMove : MonoBehaviour
 
         bool grounded = IsGrounded();
         if (!grounded && currentAdditionalJumpCount <= 0) return;
-        if (!grounded) currentAdditionalJumpCount--;
+        bool isAdditionalJump = !grounded;
+        if (isAdditionalJump) currentAdditionalJumpCount--;
         body.gravityScale = 1f;
         body.velocity = new Vector2(body.velocity.x, jumpPower);
+        SoundManager.TryPlay(
+            isAdditionalJump ? Sound.PlayerDoubleJump : Sound.PlayerJump
+        );
     }
 
     public void Backstep()

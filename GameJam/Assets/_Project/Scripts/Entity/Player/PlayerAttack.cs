@@ -132,6 +132,8 @@ public sealed class PlayerAttack : MonoBehaviour
         if (animator != null)
             animator.SetTrigger("Attack");
 
+        SoundManager.TryPlay(Sound.PlayerAttack);
+
         // 별도의 SFX 스크립트에 공격 실행을 알립니다.
         AttackPerformed?.Invoke();
 
@@ -261,6 +263,8 @@ public sealed class PlayerAttack : MonoBehaviour
 
         if (playerMove != null)
             playerMove.Backstep();
+
+        SoundManager.TryPlay(Sound.PlayerEvade);
 
         currentEvadeCooldownDuration = succeeded
             ? successfulEvadeCooldown
