@@ -28,7 +28,14 @@ public class DashSkill : MonoBehaviour
     /// <summary>현재 대시가 진행 중인지 나타냅니다. 파생 스킬에서 중복 실행 방지에 사용합니다.</summary>
     protected bool IsDashing { get; private set; }
 
-    private void Awake() => body = GetComponent<Rigidbody2D>();
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+
+        // 프리팹이나 테스트 씬에서 Inspector 연결이 빠져도 플레이어 Animator를 자동으로 찾습니다.
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+    }
 
     protected virtual void OnEnable()
     {
@@ -81,7 +88,9 @@ public class DashSkill : MonoBehaviour
     protected IEnumerator DashRoutine()
     {
         IsDashing = true;
-        animator.SetTrigger("Dash");
+        // Animator가 없는 테스트 오브젝트에서도 이동 기능 자체는 정상 작동해야 합니다.
+        if (animator != null)
+            animator.SetTrigger("Dash");
 
         if (playerMove != null) playerMove.LockMovement();
 

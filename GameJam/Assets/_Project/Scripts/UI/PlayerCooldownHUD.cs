@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -48,6 +49,7 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
     private readonly List<Slot> slots = new List<Slot>();
     private RectTransform rootRect;
     private Font uiFont;
+    private float nextReferenceSearchTime;
 
     private void Awake()
     {
@@ -59,18 +61,29 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
 
     private void OnEnable()
     {
+        SceneManager.sceneLoaded += HandleSceneLoaded;
         if (playerCurrent != null)
             playerCurrent.OnSkillActiveChanged += OnSkillActiveChanged;
+
+        FindPlayerReferences();
     }
 
     private void OnDisable()
     {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
         if (playerCurrent != null)
             playerCurrent.OnSkillActiveChanged -= OnSkillActiveChanged;
     }
 
     private void Update()
     {
+        if ((playerAttack == null || dashSkill == null || headbuttSkill == null)
+            && Time.unscaledTime >= nextReferenceSearchTime)
+        {
+            nextReferenceSearchTime = Time.unscaledTime + .5f;
+            FindPlayerReferences();
+        }
+
         for (int i = 0; i < slots.Count; i++)
         {
             RefreshCooldown(slots[i]);
@@ -96,6 +109,15 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
             dashSkill = candidates[i];
             break;
         }
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        playerAttack = null;
+        dashSkill = null;
+        headbuttSkill = null;
+        nextReferenceSearchTime = 0f;
+        FindPlayerReferences();
     }
 
     private void BuildSlots()

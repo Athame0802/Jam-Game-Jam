@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -64,6 +65,8 @@ public sealed class PlayerAttack : MonoBehaviour
     public bool IsDokkebiFireActive =>
         playerCurrent != null &&
         playerCurrent.IsSkillActive(Skill.DokkebiFire);
+
+    public PlayerCurrent CurrentData => playerCurrent;
 
     private void Awake()
     {
@@ -172,9 +175,11 @@ public sealed class PlayerAttack : MonoBehaviour
         // 회피 성공 공격 보너스는 다음 공격 한 번에만 적용됩니다.
         hasSuccessfulEvadeAttackBonus = false;
 
+        HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
         foreach (Collider2D hit in hits)
         {
-            if (!hit.TryGetComponent(out IDamageable target))
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            if (target == null || !damagedTargets.Add(target))
                 continue;
 
             if (target is IDamageableWithPopup styledTarget)
