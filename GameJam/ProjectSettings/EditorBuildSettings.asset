@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Main/Title.unity
     guid: 53fc58fc11dc356419c3493378ebb3a2
   - enabled: 1
+    path: Assets/_Project/Scenes/Main/OpeningCutscene.unity
+    guid: 483428c382cfb414993f3e11b4b0bfe1
+  - enabled: 1
     path: Assets/_Project/Scenes/Main/StreetMarket.unity
     guid: 27a83cdc259809a4ab868cb8596c05f4
   - enabled: 1
