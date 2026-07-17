@@ -10,6 +10,8 @@ public sealed class LanternEnemy : EnemyAttackTelegraphTest
     [Header("Bullet Settings")]
     [Tooltip("발사할 탄환 프리팹 또는 씬의 탄환 오브젝트입니다.")]
     [SerializeField] private GameObject bullet;
+    [SerializeField] private SpriteRenderer bulletSprite;
+    [SerializeField] private SpriteRenderer meSprite;
     [Tooltip("비워두면 EnemyAttackTelegraphTest의 Attack Position에서 발사합니다.")]
     [SerializeField] private Transform bulletSpawnPosition;
     [SerializeField, Min(0f)] private float bulletSpeed = 8f;
@@ -132,6 +134,7 @@ public sealed class LanternEnemy : EnemyAttackTelegraphTest
         bulletInstance.SetActive(true);
         bulletBody.position = spawnPosition;
         bulletBody.velocity = GetFireDirection() * bulletSpeed;
+        bulletSprite.flipX = !meSprite.flipX;
 
         bulletLifetimeRoutine = StartCoroutine(DeactivateBulletAfterLifetime());
     }
