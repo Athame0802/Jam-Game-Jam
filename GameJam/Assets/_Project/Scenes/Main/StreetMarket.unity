@@ -3240,7 +3240,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1480453880}
   - component: {fileID: 1480453881}
-  - component: {fileID: 1480453882}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3277,19 +3276,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outerPalaceSceneIndex: 2
   pondGardenSceneIndex: 4
---- !u!114 &1480453882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1480453879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6529da41230bbf438c57988bb8a0f97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
 --- !u!1 &1504965491
 GameObject:
   m_ObjectHideFlags: 0

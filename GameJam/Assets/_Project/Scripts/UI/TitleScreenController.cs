@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public sealed class TitleScreenController : MonoBehaviour
 {
     [SerializeField] private string openingSceneName = "OpeningCutscene";
+    [SerializeField] private PlayerCurrent playerCurrent;
     [SerializeField] private Button startButton;
     [SerializeField] private GameObject helpPanel;
     [SerializeField] private CanvasGroup fadeOverlay;
@@ -40,6 +41,12 @@ public sealed class TitleScreenController : MonoBehaviour
     {
         if (isStarting) return;
         isStarting = true;
+
+        // ScriptableObject 데이터는 씬 전환 후에도 남으므로 새 게임 시작 시 명시적으로 초기화합니다.
+        if (playerCurrent != null)
+            playerCurrent.ResetProgress();
+        else
+            Debug.LogWarning("PlayerCurrent가 연결되지 않아 새 게임 진행도를 초기화하지 못했습니다.", this);
 
         if (startButton != null)
             startButton.interactable = false;

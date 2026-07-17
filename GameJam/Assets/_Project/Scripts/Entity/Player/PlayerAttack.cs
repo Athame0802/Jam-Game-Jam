@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -18,9 +19,6 @@ public sealed class PlayerAttack : MonoBehaviour
 
     [Tooltip("공격 후 다음 공격이 가능해질 때까지의 시간입니다.")]
     [SerializeField, Min(0f)] private float attackCooldown = 1f;
-
-    [Header("Dokkebi Fire")]
-    [SerializeField] private DokkebiFireVFX dokkebiFireVfx;
 
     [Header("Timed Evade")]
     [SerializeField] private PlayerMove playerMove;
@@ -68,8 +66,7 @@ public sealed class PlayerAttack : MonoBehaviour
         playerCurrent != null &&
         playerCurrent.IsSkillActive(Skill.DokkebiFire);
 
-    public Transform AttackEffectOrigin =>
-        attackPosition != null ? attackPosition : transform;
+    public PlayerCurrent CurrentData => playerCurrent;
 
     private void Awake()
     {
@@ -78,9 +75,6 @@ public sealed class PlayerAttack : MonoBehaviour
 
         if (playerHealth == null)
             playerHealth = GetComponent<PlayerHealth>();
-
-        if (dokkebiFireVfx == null)
-            dokkebiFireVfx = GetComponent<DokkebiFireVFX>();
     }
 
     private void OnEnable()
@@ -95,7 +89,6 @@ public sealed class PlayerAttack : MonoBehaviour
             playerCurrent.OnSkillActiveChanged += OnSkillChanged;
 
         RefreshDamageMultiplier();
-        dokkebiFireVfx?.SetActive(IsDokkebiFireActive);
     }
 
     private void Start()
@@ -122,8 +115,6 @@ public sealed class PlayerAttack : MonoBehaviour
 
         if (playerCurrent != null)
             playerCurrent.OnSkillActiveChanged -= OnSkillChanged;
-
-        dokkebiFireVfx?.SetActive(false);
     }
 
     /// <summary>
@@ -184,9 +175,11 @@ public sealed class PlayerAttack : MonoBehaviour
         // 회피 성공 공격 보너스는 다음 공격 한 번에만 적용됩니다.
         hasSuccessfulEvadeAttackBonus = false;
 
+        HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
         foreach (Collider2D hit in hits)
         {
-            if (!hit.TryGetComponent(out IDamageable target))
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            if (target == null || !damagedTargets.Add(target))
                 continue;
 
             if (target is IDamageableWithPopup styledTarget)
@@ -289,10 +282,7 @@ public sealed class PlayerAttack : MonoBehaviour
     private void OnSkillChanged(Skill skill, bool active)
     {
         if (skill == Skill.DokkebiFire)
-        {
             RefreshDamageMultiplier();
-            dokkebiFireVfx?.SetActive(active);
-        }
     }
 
     private void RefreshDamageMultiplier()

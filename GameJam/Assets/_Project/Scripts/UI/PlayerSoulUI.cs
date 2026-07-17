@@ -10,17 +10,25 @@ public class PlayerSoulUI : MonoBehaviour
 
     private void OnEnable()
     {
+        if (playerCurrent == null)
+        {
+            Debug.LogWarning($"{name}: PlayerCurrent가 연결되지 않아 혼 UI를 갱신할 수 없습니다.", this);
+            return;
+        }
+
         playerCurrent.OnSoulPointChanged += OnSoulPointChanged;
         OnSoulPointChanged();
     }
 
     private void OnDisable()
     {
-        playerCurrent.OnSoulPointChanged -= OnSoulPointChanged;
+        if (playerCurrent != null)
+            playerCurrent.OnSoulPointChanged -= OnSoulPointChanged;
     }
 
     void OnSoulPointChanged()
     {
-        soulText.text = $"{playerCurrent.SoulPoints}";
+        if (soulText != null && playerCurrent != null)
+            soulText.text = $"{playerCurrent.SoulPoints}";
     }
 }

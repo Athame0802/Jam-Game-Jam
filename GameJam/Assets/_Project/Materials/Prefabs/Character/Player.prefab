@@ -371,7 +371,7 @@ MonoBehaviour:
   dashCooldown: 1
   playerMove: {fileID: 6948375514144757780}
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
-  animator: {fileID: 0}
+  animator: {fileID: 6310098848961491669}
 --- !u!114 &8326038925375676156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -389,7 +389,7 @@ MonoBehaviour:
   dashCooldown: 5
   playerMove: {fileID: 6948375514144757780}
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
-  animator: {fileID: 0}
+  animator: {fileID: 6310098848961491669}
   playerAttack: {fileID: 3637598594261063473}
   attackPosition: {fileID: 1481758073148951362}
   attackSize: {x: 1, y: 3}
