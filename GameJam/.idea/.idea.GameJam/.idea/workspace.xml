@@ -11,8 +11,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9ec05ea4-3701-474f-b9de-e5b91a84294a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Geon.unity" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Geon.unity.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/UI/HP_drain_icon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/UI/HP_drain_icon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/UI/break_skill_icon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/UI/break_skill_icon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/UI/dash_skill_icon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/UI/dash_skill_icon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/UI/dobbl_jump_icon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/UI/dobbl_jump_icon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Art/UI/upgrade_attack_icon.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Art/UI/upgrade_attack_icon.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_Project/Scenes/Main/Tutorial.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_Project/Scenes/Main/Tutorial.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,7 +104,7 @@
       <option name="presentableId" value="Default" />
       <updated>1784258187179</updated>
       <workItem from="1784258189004" duration="2610000" />
-      <workItem from="1784265890162" duration="2891000" />
+      <workItem from="1784265890162" duration="3484000" />
     </task>
     <servers />
   </component>
