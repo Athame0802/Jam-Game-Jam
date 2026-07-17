@@ -316,10 +316,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -19.525774, y: 9.563901}
-      - {x: -19.526016, y: -6.635549}
-      - {x: 9.12826, y: -6.58926}
-      - {x: 9.101849, y: 9.466482}
+    - - {x: -20.214817, y: 3.8792934}
+      - {x: -20.15001, y: -6.9475465}
+      - {x: 116.77592, y: -7.011654}
+      - {x: 116.78873, y: 3.8831325}
   m_UseDelaunayMesh: 0
 --- !u!4 &386264397
 Transform:
@@ -3736,7 +3736,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 5.4921875
+  orthographic size: 4.21875
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -3761,7 +3761,7 @@ Transform:
   m_GameObject: {fileID: 1710293677}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.520547, y: -1.34674, z: -10}
+  m_LocalPosition: {x: -9.170391, y: -1.6772499, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

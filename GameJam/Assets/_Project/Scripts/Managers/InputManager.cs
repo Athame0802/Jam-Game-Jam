@@ -7,6 +7,7 @@ public sealed class InputManager : MonoBehaviour
     public static InputManager Instance { get; private set; }
 
     public Vector3 MoveInput { get; private set; }
+    public bool IsGameplayInputEnabled { get; private set; } = true;
     public event Action JumpPressed;
     public event Action JumpReleased;
     public event Action AttackPressed;
@@ -26,9 +27,32 @@ public sealed class InputManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    private void OnDisable()
+    {
+        MoveInput = Vector3.zero;
+    }
+
+    /// <summary>
+    /// InputManager 자체는 활성 상태로 유지하면서 이동, 점프, 공격, 스킬 입력만 잠급니다.
+    /// 상점처럼 UI 입력을 계속 받아야 하는 상황에서 사용합니다.
+    /// </summary>
+    public void SetGameplayInputEnabled(bool enabled)
+    {
+        IsGameplayInputEnabled = enabled;
+
+        if (!enabled)
+            MoveInput = Vector3.zero;
+    }
+
     /// <summary>이동 축을 갱신하고 스페이스 및 좌클릭 입력 이벤트를 호출합니다.</summary>
     private void Update()
     {
+        if (!IsGameplayInputEnabled)
+        {
+            MoveInput = Vector3.zero;
+            return;
+        }
+
         MoveInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, 0f).normalized;
 
         if (Input.GetKeyDown(KeyCode.Space)) JumpPressed?.Invoke();
