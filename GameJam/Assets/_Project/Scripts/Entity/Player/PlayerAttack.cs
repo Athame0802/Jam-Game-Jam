@@ -14,7 +14,7 @@ public sealed class PlayerAttack : MonoBehaviour
     [Header("Timed Evade")]
     [SerializeField] private PlayerMove playerMove;
     [SerializeField, Min(0f)] private float successfulEvadeCooldown = .2f;
-    [SerializeField, Min(0f)] private float failedEvadeCooldown = 10f;
+    [SerializeField, Min(0f)] private float failedEvadeCooldown = 3f;
     [SerializeField, Min(1f)] private float successfulEvadeAttackMultiplier = 1.5f;
 
     private float nextEvadeTime;
