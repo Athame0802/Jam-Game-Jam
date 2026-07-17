@@ -6,7 +6,7 @@ using UnityEngine;
 /// 적의 체력, 순찰, 플레이어 탐색 및 추적, 범위 공격, 피격, 사망 보상을 제공하는 기반 클래스입니다.
 /// 실제 요괴는 이 클래스를 상속하여 고유 동작을 추가할 수 있습니다.
 /// </summary>
-public abstract class EnemyBase : MonoBehaviour, IDamageable
+public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
 {
     [SerializeField] protected int health = 30;
     [SerializeField] protected int damage = 10;
@@ -28,6 +28,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     [SerializeField, Min(0f)] protected float groundCheckForwardDistance = .5f;
     [SerializeField, Min(0f)] protected float groundCheckDownDistance = 1f;
     [SerializeField] protected LayerMask groundLayer = 1 << 10; // 프로젝트의 기본 Ground 레이어
+    [SerializeField, Min(0f)] protected float turnGroundCheckDelay = .2f;
 
     protected Rigidbody2D Body { get; private set; }
     protected Transform Player { get; private set; }
@@ -37,10 +38,15 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     private Color originalColor;
     private float initialScaleX;
     private int facingDirection = 1;
+    private Collider2D bodyCollider;
+    private float nextGroundCheckTime;
+    private EnemyAttackTelegraphTest attackTelegraph;
 
     protected virtual void Awake()
     {
         Body = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<Collider2D>();
+        attackTelegraph = GetComponent<EnemyAttackTelegraphTest>();
         // 적 루트의 원래 크기를 보존하면서 이동 방향에 따라 x축 부호만 변경합니다.
         initialScaleX = Mathf.Abs(transform.localScale.x);
         facingDirection = transform.localScale.x >= 0f ? 1 : -1;
@@ -73,7 +79,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         else
         {
             // 플레이어를 찾지 못한 순찰 상태에서는 발 앞에 바닥이 있는지 확인합니다.
-            if (!HasGroundAhead())
+            if (Time.time >= nextGroundCheckTime && !HasGroundAhead())
             {
                 Body.velocity = new Vector2(0f, Body.velocity.y);
                 ReversePatrolDirection();
@@ -90,18 +96,31 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     /// <summary>현재 순찰 진행 방향의 발 앞에서 아래로 Raycast하여 바닥 존재 여부를 확인합니다.</summary>
     private bool HasGroundAhead()
     {
-        Vector2 origin = groundAheadCheck != null
-            ? groundAheadCheck.position
-            : (Vector2)transform.position + Vector2.right * (moveDirection * groundCheckForwardDistance);
-
+        Vector2 origin = GetGroundCheckOrigin();
         return Physics2D.Raycast(origin, Vector2.down, groundCheckDownDistance, groundLayer).collider != null;
+    }
+
+    private Vector2 GetGroundCheckOrigin()
+    {
+        if (groundAheadCheck != null) return groundAheadCheck.position;
+
+        Collider2D currentCollider = bodyCollider != null ? bodyCollider : GetComponent<Collider2D>();
+        float footY = currentCollider != null
+            ? currentCollider.bounds.min.y + .05f
+            : transform.position.y;
+        return new Vector2(
+            transform.position.x + moveDirection * groundCheckForwardDistance,
+            footY);
     }
 
     /// <summary>낭떠러지나 벽을 만났을 때 순찰 방향과 자식 오브젝트 방향을 함께 반전합니다.</summary>
     private void ReversePatrolDirection()
     {
+        if (Time.time < nextGroundCheckTime) return;
+
         moveDirection *= -1;
         SetFacingDirection(moveDirection);
+        nextGroundCheckTime = Time.time + turnGroundCheckDelay;
     }
 
     /// <summary>적 루트와 모든 자식 오브젝트가 이동 방향을 바라보도록 좌우 반전합니다.</summary>
@@ -141,7 +160,15 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     /// <summary>중복 공격을 막고 공격 대기 시간이 포함된 코루틴을 시작합니다.</summary>
     public virtual void Attack()
     {
-        if (isAttacking || isDead) return;
+        if (isDead) return;
+
+        if (attackTelegraph != null && attackTelegraph.isActiveAndEnabled)
+        {
+            attackTelegraph.Attack();
+            return;
+        }
+
+        if (isAttacking) return;
         StartCoroutine(AttackRoutine());
         Debug.Log("적의 공격");
     }
@@ -166,7 +193,13 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     /// <summary>체력을 감소시키고 짧게 붉게 표시하며 체력이 없으면 Die를 호출합니다.</summary>
     public virtual void TakeDamage(int amount)
     {
+        TakeDamage(amount, DamagePopupType.Normal);
+    }
+
+    public virtual void TakeDamage(int amount, DamagePopupType popupType)
+    {
         if (isDead || amount <= 0) return;
+        DamagePopup.Show(transform.position, amount, popupType);
         health -= amount;
         if (spriteRenderer != null) StartCoroutine(HitFlash());
         if (health <= 0) Die();
@@ -195,7 +228,14 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
 
     protected virtual void OnCollisionEnter2D(Collision2D collision)
     {
-        if (Player == null && !collision.collider.CompareTag("Player")) ReversePatrolDirection();
+        if (Player != null || collision.collider.CompareTag("Player")) return;
+
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (Mathf.Abs(contact.normal.x) <= .5f) continue;
+            ReversePatrolDirection();
+            return;
+        }
     }
 
     protected virtual void OnDrawGizmosSelected()
@@ -206,9 +246,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         Gizmos.DrawLine(transform.position, transform.position + Vector3.right * detectionDistance);
         Gizmos.DrawLine(transform.position, transform.position + Vector3.left * detectionDistance);
 
-        Vector3 groundOrigin = groundAheadCheck != null
-            ? groundAheadCheck.position
-            : transform.position + Vector3.right * (moveDirection * groundCheckForwardDistance);
+        Vector3 groundOrigin = GetGroundCheckOrigin();
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(groundOrigin, groundOrigin + Vector3.down * groundCheckDownDistance);
     }

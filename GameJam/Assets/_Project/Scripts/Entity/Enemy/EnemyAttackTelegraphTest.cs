@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
-public sealed class EnemyAttackTelegraphTest : MonoBehaviour, IDamageable
+public sealed class EnemyAttackTelegraphTest : MonoBehaviour, IDamageableWithPopup
 {
     [Header("Attack Settings")]
     [SerializeField, Min(1)] private int health = 30;
@@ -22,7 +22,6 @@ public sealed class EnemyAttackTelegraphTest : MonoBehaviour, IDamageable
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
     private bool isAttacking;
-    private bool attackWasEvaded;
 
     public bool IsEvadeWindowOpen { get; private set; }
 
@@ -50,7 +49,6 @@ public sealed class EnemyAttackTelegraphTest : MonoBehaviour, IDamageable
     private IEnumerator AttackRoutine()
     {
         isAttacking = true;
-        attackWasEvaded = false;
         IsEvadeWindowOpen = true;
         spriteRenderer.color = warningColor;
 
@@ -58,15 +56,12 @@ public sealed class EnemyAttackTelegraphTest : MonoBehaviour, IDamageable
 
         IsEvadeWindowOpen = false;
         spriteRenderer.color = originalColor;
-        if (!attackWasEvaded)
+        Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
+        Collider2D hit = Physics2D.OverlapBox(center, attackRange, 0f, playerLayer);
+        if (hit != null)
         {
-            Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
-            Collider2D hit = Physics2D.OverlapBox(center, attackRange, 0f, playerLayer);
-            if (hit != null)
-            {
-                IDamageable target = hit.GetComponentInParent<IDamageable>();
-                target?.TakeDamage(damage);
-            }
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            target?.TakeDamage(damage);
         }
 
         yield return new WaitForSeconds(attackCooldown);
@@ -78,15 +73,20 @@ public sealed class EnemyAttackTelegraphTest : MonoBehaviour, IDamageable
         if (!IsEvadeWindowOpen) return false;
 
         IsEvadeWindowOpen = false;
-        attackWasEvaded = true;
         spriteRenderer.color = originalColor;
         return true;
     }
 
     public void TakeDamage(int amount)
     {
+        TakeDamage(amount, DamagePopupType.Normal);
+    }
+
+    public void TakeDamage(int amount, DamagePopupType popupType)
+    {
         if (amount <= 0) return;
 
+        DamagePopup.Show(transform.position, amount, popupType);
         health -= amount;
         if (health <= 0) Destroy(gameObject);
     }

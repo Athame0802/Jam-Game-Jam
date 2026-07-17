@@ -61,7 +61,16 @@ public sealed class HeadbuttSkill : DashSkill
         foreach (Collider2D hit in hits)
         {
             if (hit.TryGetComponent(out IDamageable target) && damagedTargets.Add(target))
-                target.TakeDamage(headbuttDamage);
+            {
+                DamagePopupType popupType = playerAttack.IsDokkebiFireActive
+                    ? DamagePopupType.DokkebiFire
+                    : DamagePopupType.Normal;
+
+                if (target is IDamageableWithPopup styledTarget)
+                    styledTarget.TakeDamage(headbuttDamage, popupType);
+                else
+                    target.TakeDamage(headbuttDamage);
+            }
         }
     }
 

@@ -3,3 +3,16 @@ public interface IDamageable
 {
     void TakeDamage(int damage);
 }
+
+public enum DamagePopupType
+{
+    Normal,
+    DokkebiFire,
+    Evade,
+    DokkebiFireAndEvade
+}
+
+public interface IDamageableWithPopup : IDamageable
+{
+    void TakeDamage(int damage, DamagePopupType popupType);
+}
