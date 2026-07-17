@@ -21,6 +21,6 @@ public class PlayerSoulUI : MonoBehaviour
 
     void OnSoulPointChanged()
     {
-        soulText.text = $"playerCurrent.SoulPoints";
+        soulText.text = $"{playerCurrent.SoulPoints}";
     }
 }
