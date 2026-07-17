@@ -7,6 +7,7 @@ public sealed class PlayerHealthUI : MonoBehaviour
 {
     [SerializeField] private Slider healthSlider;
     [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private Text healthValueText;
 
     private int displayedHealth = -1;
     private int displayedMaxHealth = -1;
@@ -14,6 +15,8 @@ public sealed class PlayerHealthUI : MonoBehaviour
     private void Awake()
     {
         if (healthSlider == null) healthSlider = GetComponent<Slider>();
+        if (healthValueText == null)
+            healthValueText = transform.Find("HealthValueText")?.GetComponent<Text>();
         ConfigureSlider();
         Refresh(true);
     }
@@ -41,6 +44,9 @@ public sealed class PlayerHealthUI : MonoBehaviour
 
         healthSlider.maxValue = maxHealth;
         healthSlider.SetValueWithoutNotify(health);
+        if (healthValueText != null)
+            healthValueText.text = $"{health} / {maxHealth}";
+
         displayedHealth = health;
         displayedMaxHealth = maxHealth;
     }

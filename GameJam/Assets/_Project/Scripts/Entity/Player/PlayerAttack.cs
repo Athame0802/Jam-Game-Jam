@@ -21,6 +21,7 @@ public sealed class PlayerAttack : MonoBehaviour
     [SerializeField, Min(0f)] private float successfulEvadeInvincibility = 1f;
 
     private float nextEvadeTime;
+    private float currentEvadeCooldownDuration;
     private bool hasSuccessfulEvadeAttackBonus;
     [SerializeField] private Animator animator;
     [Tooltip("공격 후 다음 공격이 가능해질 때까지의 시간입니다.")]
@@ -30,6 +31,9 @@ public sealed class PlayerAttack : MonoBehaviour
 
     /// <summary>도깨비불 스킬 배율까지 적용된 현재 최종 공격력입니다.</summary>
     public int CurrentDamage => Mathf.RoundToInt(damage * damageMultiplier);
+    public float AttackCooldownDuration => attackCooldown;
+    public float AttackCooldownRemaining => Mathf.Max(0f, nextAttackTime - Time.time);
+    public float EvadeCooldownDuration => currentEvadeCooldownDuration;
     public float EvadeCooldownRemaining => Mathf.Max(0f, nextEvadeTime - Time.time);
     public bool HasSuccessfulEvadeAttackBonus => hasSuccessfulEvadeAttackBonus;
     public bool IsDokkebiFireActive => playerCurrent != null && playerCurrent.IsSkillActive(Skill.DokkebiFire);
@@ -130,7 +134,8 @@ public sealed class PlayerAttack : MonoBehaviour
         }
 
         if (playerMove != null) playerMove.Backstep();
-        nextEvadeTime = Time.time + (succeeded ? successfulEvadeCooldown : failedEvadeCooldown);
+        currentEvadeCooldownDuration = succeeded ? successfulEvadeCooldown : failedEvadeCooldown;
+        nextEvadeTime = Time.time + currentEvadeCooldownDuration;
     }
 
     private void OnSkillChanged(Skill skill, bool active)

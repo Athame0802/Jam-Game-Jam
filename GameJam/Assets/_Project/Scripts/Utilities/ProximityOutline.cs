@@ -72,6 +72,13 @@ public class ProximityOutline : MonoBehaviour
     private void FindPlayerCollider()
     {
         if (player == null)
+        {
+            PlayerMove playerMove = FindObjectOfType<PlayerMove>();
+            if (playerMove != null)
+                player = playerMove.transform;
+        }
+
+        if (player == null)
             return;
 
         playerCollider = player.GetComponent<Collider2D>();
