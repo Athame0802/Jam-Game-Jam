@@ -20,6 +20,8 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     [SerializeField] protected LayerMask playerLayer;
     [SerializeField] protected float detectionDistance = 6f;
     [SerializeField] protected LayerMask detectionMask;
+    [SerializeField, Range(2, 16)] protected int detectionRayCount = 7;
+    [SerializeField, Range(0f, 90f)] protected float detectionArcAngle = 90f;
     [SerializeField] protected SpriteRenderer spriteRenderer;
 
     [Header("순찰 낭떠러지 감지")]
@@ -32,6 +34,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
 
     protected Rigidbody2D Body { get; private set; }
     protected Transform Player { get; private set; }
+    public Vector2 LookDirection { get; private set; } = Vector2.right;
     private bool isAttacking;
     private bool isDead;
     private int moveDirection = 1;
@@ -50,6 +53,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
         // 적 루트의 원래 크기를 보존하면서 이동 방향에 따라 x축 부호만 변경합니다.
         initialScaleX = Mathf.Abs(transform.localScale.x);
         facingDirection = transform.localScale.x >= 0f ? 1 : -1;
+        LookDirection = facingDirection > 0 ? Vector2.right : Vector2.left;
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
     }
@@ -126,6 +130,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     /// <summary>적 루트와 모든 자식 오브젝트가 이동 방향을 바라보도록 좌우 반전합니다.</summary>
     private void SetFacingDirection(int direction)
     {
+        LookDirection = direction > 0 ? Vector2.right : Vector2.left;
         if (facingDirection == direction) return;
 
         facingDirection = direction;
@@ -136,18 +141,41 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
 
     protected virtual void FindPlayer()
     {
-        RaycastHit2D right = Physics2D.Raycast(transform.position, Vector2.right, detectionDistance, detectionMask);
-        RaycastHit2D left = Physics2D.Raycast(transform.position, Vector2.left, detectionDistance, detectionMask);
-
-        PlayerHealth detectedPlayer = GetDetectedPlayer(right);
-        if (detectedPlayer == null) detectedPlayer = GetDetectedPlayer(left);
+        Vector2 primaryDirection = LookDirection.x >= 0f ? Vector2.right : Vector2.left;
+        PlayerHealth detectedPlayer = FindPlayerInArc(primaryDirection);
+        if (detectedPlayer == null) detectedPlayer = FindPlayerInArc(-primaryDirection);
 
         // 매 프레임 감지 결과를 갱신하여 범위 밖의 플레이어를 계속 추적하지 않게 합니다.
         Player = detectedPlayer != null ? detectedPlayer.transform : null;
         if (detectedPlayer != null)
         {
             playerHealth = detectedPlayer;
+            int detectedDirection = detectedPlayer.transform.position.x >= transform.position.x ? 1 : -1;
+            SetFacingDirection(detectedDirection);
         }
+    }
+
+    private PlayerHealth FindPlayerInArc(Vector2 horizontalDirection)
+    {
+        int rayCount = Mathf.Max(2, detectionRayCount);
+        for (int index = 0; index < rayCount; index++)
+        {
+            float ratio = index / (float)(rayCount - 1);
+            float angleRadians = detectionArcAngle * ratio * Mathf.Deg2Rad;
+            Vector2 rayDirection = new Vector2(
+                horizontalDirection.x * Mathf.Cos(angleRadians),
+                Mathf.Sin(angleRadians));
+
+            RaycastHit2D hit = Physics2D.Raycast(
+                transform.position,
+                rayDirection,
+                detectionDistance,
+                detectionMask);
+            PlayerHealth detectedPlayer = GetDetectedPlayer(hit);
+            if (detectedPlayer != null) return detectedPlayer;
+        }
+
+        return null;
     }
 
     /// <summary>Raycast가 맞은 Collider 또는 부모에서 PlayerHealth를 찾아 반환합니다.</summary>
@@ -243,11 +271,27 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(attackPosition != null ? attackPosition.position : transform.position, attackRange);
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(transform.position, transform.position + Vector3.right * detectionDistance);
-        Gizmos.DrawLine(transform.position, transform.position + Vector3.left * detectionDistance);
+        DrawDetectionArc(Vector2.right);
+        DrawDetectionArc(Vector2.left);
 
         Vector3 groundOrigin = GetGroundCheckOrigin();
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(groundOrigin, groundOrigin + Vector3.down * groundCheckDownDistance);
+    }
+
+    private void DrawDetectionArc(Vector2 horizontalDirection)
+    {
+        int rayCount = Mathf.Max(2, detectionRayCount);
+        for (int index = 0; index < rayCount; index++)
+        {
+            float ratio = index / (float)(rayCount - 1);
+            float angleRadians = detectionArcAngle * ratio * Mathf.Deg2Rad;
+            Vector2 rayDirection = new Vector2(
+                horizontalDirection.x * Mathf.Cos(angleRadians),
+                Mathf.Sin(angleRadians));
+            Gizmos.DrawLine(
+                transform.position,
+                (Vector2)transform.position + rayDirection * detectionDistance);
+        }
     }
 }
