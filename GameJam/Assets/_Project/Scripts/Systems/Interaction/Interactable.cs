@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>플레이어가 범위 안에 있을 때 안내 스프라이트를 표시하고 F키로 UnityEvent를 실행합니다.</summary>
@@ -42,7 +42,7 @@ public sealed class Interactable : MonoBehaviour
         if (promptRenderer != null)
             promptRenderer.enabled = targetInRange;
 
-        if (targetInRange && Input.GetKeyDown(KeyCode.F))
+        if (targetInRange && Input.GetKeyDown(KeyCode.E))
             onInteract?.Invoke();
     }
 
