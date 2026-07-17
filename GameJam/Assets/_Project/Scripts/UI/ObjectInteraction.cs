@@ -6,14 +6,22 @@ public class ObjectInteraction : MonoBehaviour
     [SerializeField] private GameObject interactionUI;
     [SerializeField] private GameObject interactionGuide;
 
-    [Header("게임 설정")]
-    [SerializeField] private bool pauseWhileOpen = false;
-
     private bool playerIsNear;
     private bool isUIOpen;
 
     private void Start()
     {
+        if (interactionUI == null)
+        {
+            Debug.LogError(
+                "ObjectInteraction의 Interaction UI가 연결되지 않았습니다.",
+                this
+            );
+
+            enabled = false;
+            return;
+        }
+
         interactionUI.SetActive(false);
 
         if (interactionGuide != null)
@@ -22,13 +30,11 @@ public class ObjectInteraction : MonoBehaviour
 
     private void Update()
     {
-        // 플레이어가 가까울 때 F로 열거나 닫기
         if (playerIsNear && Input.GetKeyDown(KeyCode.F))
         {
             SetUIOpen(!isUIOpen);
         }
 
-        // Esc로 닫기
         if (isUIOpen && Input.GetKeyDown(KeyCode.Escape))
         {
             SetUIOpen(false);
@@ -42,18 +48,10 @@ public class ObjectInteraction : MonoBehaviour
 
         if (interactionGuide != null)
             interactionGuide.SetActive(playerIsNear && !open);
-
-        if (pauseWhileOpen)
-            Time.timeScale = open ? 0f : 1f;
-
-        // UI를 열면 마우스 표시
-        Cursor.visible = open;
-        Cursor.lockState = open
-            ? CursorLockMode.None
-            : CursorLockMode.Locked;
     }
 
-    private void OnTriggerEnter(Collider other)
+    // 2D에서는 함수 이름에도 반드시 2D가 붙어야 합니다.
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player"))
             return;
@@ -64,7 +62,7 @@ public class ObjectInteraction : MonoBehaviour
             interactionGuide.SetActive(true);
     }
 
-    private void OnTriggerExit(Collider other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         if (!other.CompareTag("Player"))
             return;
@@ -76,12 +74,5 @@ public class ObjectInteraction : MonoBehaviour
 
         if (isUIOpen)
             SetUIOpen(false);
-    }
-
-    private void OnDisable()
-    {
-        // 비활성화될 때 일시 정지가 남는 현상 방지
-        if (pauseWhileOpen)
-            Time.timeScale = 1f;
     }
 }

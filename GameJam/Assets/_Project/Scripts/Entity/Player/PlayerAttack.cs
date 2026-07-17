@@ -104,8 +104,11 @@ public sealed class PlayerAttack : MonoBehaviour
     {
         if (Time.time < nextEvadeTime) return;
 
+        animator.SetTrigger("Dodge");
         float effectiveEvadeRange = evadeCounterRange + evadeCounterRangePadding;
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, effectiveEvadeRange, enemyLayer);
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, evadeCounterRange, enemyLayer);
         EnemyAttackTelegraphTest closestEnemy = null;
         float closestDistance = float.MaxValue;
 
