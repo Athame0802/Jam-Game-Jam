@@ -1,7 +1,8 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>PlayerHealth의 현재 체력을 UI Slider에 표시합니다.</summary>
+/// <summary>활성 씬의 PlayerHealth를 찾아 현재 체력을 Slider에 표시합니다.</summary>
 [RequireComponent(typeof(Slider))]
 public sealed class PlayerHealthUI : MonoBehaviour
 {
@@ -17,13 +18,36 @@ public sealed class PlayerHealthUI : MonoBehaviour
         if (healthSlider == null) healthSlider = GetComponent<Slider>();
         if (healthValueText == null)
             healthValueText = transform.Find("HealthValueText")?.GetComponent<Text>();
+
         ConfigureSlider();
-        Refresh(true);
+        BindToCurrentPlayer(true);
     }
 
-    private void OnEnable() => Refresh(true);
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+        BindToCurrentPlayer(true);
+    }
 
-    private void LateUpdate() => Refresh(false);
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+    }
+
+    private void LateUpdate()
+    {
+        // 씬을 이동하면 이전 씬의 PlayerHealth 참조는 파괴됩니다.
+        if (playerHealth == null)
+            BindToCurrentPlayer(true);
+
+        Refresh(false);
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        playerHealth = null;
+        BindToCurrentPlayer(true);
+    }
 
     private void ConfigureSlider()
     {
@@ -32,6 +56,53 @@ public sealed class PlayerHealthUI : MonoBehaviour
         healthSlider.minValue = 0f;
         healthSlider.wholeNumbers = true;
         healthSlider.interactable = false;
+    }
+
+    private void BindToCurrentPlayer(bool forceRefresh)
+    {
+        PlayerHealth nextPlayerHealth = FindCurrentPlayerHealth();
+        if (playerHealth != nextPlayerHealth)
+        {
+            playerHealth = nextPlayerHealth;
+            displayedHealth = -1;
+            displayedMaxHealth = -1;
+        }
+
+        if (playerHealth == null)
+        {
+            ShowEmptyState();
+            return;
+        }
+
+        if (forceRefresh)
+            Refresh(true);
+    }
+
+    private static PlayerHealth FindCurrentPlayerHealth()
+    {
+        Scene activeScene = SceneManager.GetActiveScene();
+        PlayerHealth[] candidates = FindObjectsOfType<PlayerHealth>();
+
+        for (int i = 0; i < candidates.Length; i++)
+        {
+            PlayerHealth candidate = candidates[i];
+            if (candidate.gameObject.scene == activeScene)
+                return candidate;
+        }
+
+        return candidates.Length > 0 ? candidates[0] : null;
+    }
+
+    private void ShowEmptyState()
+    {
+        if (healthSlider != null)
+        {
+            healthSlider.maxValue = 1f;
+            healthSlider.SetValueWithoutNotify(0f);
+        }
+
+        if (healthValueText != null)
+            healthValueText.text = "- / -";
     }
 
     private void Refresh(bool force)
