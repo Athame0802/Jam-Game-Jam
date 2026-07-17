@@ -11,6 +11,8 @@ public sealed class PlayerMove : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private PlayerCurrent playerCurrent;
     [SerializeField] private Animator animator;
+    [Tooltip("점프 키를 놓았을 때 공중에서 적용할 Rigidbody2D 중력 배율입니다.")]
+    [SerializeField, Min(1f)] private float jumpReleasedGravityScale = 3f;
 
     [HideInInspector] public int additionalJumpCount;
     private int currentAdditionalJumpCount;
@@ -32,20 +34,33 @@ public sealed class PlayerMove : MonoBehaviour
 
     private void OnEnable()
     {
-        if (InputManager.Instance != null) InputManager.Instance.JumpPressed += Jump;
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.JumpPressed += Jump;
+            InputManager.Instance.JumpReleased += OnJumpReleased;
+        }
         if (playerCurrent != null) playerCurrent.OnSkillActiveChanged += OnSkillChanged;
         RefreshJumpSkill();
     }
 
     private void Start()
     {
-        if (InputManager.Instance != null) InputManager.Instance.JumpPressed -= Jump;
-        if (InputManager.Instance != null) InputManager.Instance.JumpPressed += Jump;
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.JumpPressed -= Jump;
+            InputManager.Instance.JumpReleased -= OnJumpReleased;
+            InputManager.Instance.JumpPressed += Jump;
+            InputManager.Instance.JumpReleased += OnJumpReleased;
+        }
     }
 
     private void OnDisable()
     {
-        if (InputManager.Instance != null) InputManager.Instance.JumpPressed -= Jump;
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.JumpPressed -= Jump;
+            InputManager.Instance.JumpReleased -= OnJumpReleased;
+        }
         if (playerCurrent != null) playerCurrent.OnSkillActiveChanged -= OnSkillChanged;
     }
 
@@ -56,7 +71,11 @@ public sealed class PlayerMove : MonoBehaviour
         body.velocity = new Vector2(input.x * Speed, body.velocity.y);
         if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
 
-        if (IsGrounded()) currentAdditionalJumpCount = additionalJumpCount;
+        if (IsGrounded())
+        {
+            currentAdditionalJumpCount = additionalJumpCount;
+            body.gravityScale = 1f;
+        }
     }
 
     private void Update()
@@ -85,7 +104,14 @@ public sealed class PlayerMove : MonoBehaviour
         bool grounded = IsGrounded();
         if (!grounded && currentAdditionalJumpCount <= 0) return;
         if (!grounded) currentAdditionalJumpCount--;
+        body.gravityScale = 1f;
         body.velocity = new Vector2(body.velocity.x, jumpPower);
+    }
+
+    /// <summary>점프 키를 놓았을 때 공중이라면 중력을 높여 더 빠르게 낙하하게 합니다.</summary>
+    private void OnJumpReleased()
+    {
+        if (!IsGrounded()) body.gravityScale = jumpReleasedGravityScale;
     }
 
     private bool IsGrounded()
