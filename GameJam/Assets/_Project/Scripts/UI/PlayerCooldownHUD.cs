@@ -35,7 +35,7 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
     [SerializeField] private Sprite[] skillIcons = new Sprite[5];
 
     [Header("Layout")]
-    [SerializeField, Min(48f)] private float slotSize = 76f;
+    [SerializeField, Min(48f)] private float slotSize = 82f;
     [SerializeField, Min(0f)] private float slotSpacing = 10f;
     [SerializeField] private Color slotColor = new Color(0.025f, 0.06f, 0.09f, 0.96f);
     [SerializeField] private Color borderColor = new Color(0.9f, 0.58f, 0.16f, 1f);
@@ -207,17 +207,17 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
         overlayImage.color = cooldownColor;
         overlayImage.raycastTarget = false;
 
-        Text cooldownText = CreateText("CooldownSeconds", iconRect, string.Empty, 27, FontStyle.Bold);
+        Text cooldownText = CreateText("CooldownSeconds", iconRect, string.Empty, 30, FontStyle.Bold);
         cooldownText.alignment = TextAnchor.MiddleCenter;
         cooldownText.color = Color.white;
         cooldownText.resizeTextForBestFit = true;
-        cooldownText.resizeTextMinSize = 14;
-        cooldownText.resizeTextMaxSize = 27;
+        cooldownText.resizeTextMinSize = 16;
+        cooldownText.resizeTextMaxSize = 30;
         Outline textOutline = cooldownText.gameObject.AddComponent<Outline>();
         textOutline.effectColor = new Color(0f, 0f, 0f, .9f);
         textOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
-        Text nameText = CreateText("Name", slotRect, displayName, 13, FontStyle.Bold);
+        Text nameText = CreateText("Name", slotRect, displayName, 14, FontStyle.Bold);
         RectTransform nameRect = nameText.rectTransform;
         nameRect.anchorMin = new Vector2(0f, 0f);
         nameRect.anchorMax = new Vector2(1f, 0f);
@@ -227,12 +227,12 @@ public sealed class PlayerCooldownHUD : MonoBehaviour
         nameText.alignment = TextAnchor.MiddleCenter;
         nameText.color = new Color(1f, .88f, .56f, 1f);
         nameText.resizeTextForBestFit = true;
-        nameText.resizeTextMinSize = 9;
-        nameText.resizeTextMaxSize = 13;
+        nameText.resizeTextMinSize = 10;
+        nameText.resizeTextMaxSize = 14;
 
         if (!string.IsNullOrWhiteSpace(keyLabel))
         {
-            Text keyText = CreateText("Key", slotRect, keyLabel, 12, FontStyle.Bold);
+            Text keyText = CreateText("Key", slotRect, keyLabel, 13, FontStyle.Bold);
             RectTransform keyRect = keyText.rectTransform;
             keyRect.anchorMin = new Vector2(1f, 1f);
             keyRect.anchorMax = new Vector2(1f, 1f);
