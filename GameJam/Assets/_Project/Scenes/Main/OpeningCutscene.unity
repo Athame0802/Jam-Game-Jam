@@ -441,15 +441,15 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 64
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uB2EC\uC774 \uBD89\uAC8C \uBB3C\uB4E0 \uBC24,\n\uB9C8\uC744 \uC0AC\uB78C\uB4E4\uC774
-    \uD754\uC801\uB3C4 \uC5C6\uC774 \uC0AC\uB77C\uC84C\uB2E4."
+  m_Text: "\uB2EC\uC774 \uD478\uB978\uC0C9\uC73C\uB85C \uBB3C\uB4E0 \uBC24,\n\uB9C8\uC744
+    \uC0AC\uB78C\uB4E4\uC774 \uD754\uC801\uB3C4 \uC5C6\uC774 \uC0AC\uB77C\uC84C\uB2E4."
 --- !u!114 &524201145
 MonoBehaviour:
   m_ObjectHideFlags: 0
