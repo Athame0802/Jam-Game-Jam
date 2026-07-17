@@ -20,6 +20,7 @@ public sealed class PlayerMove : MonoBehaviour
     public float Speed { get => speed; private set => speed = value; }
     public Vector3 MoveInput => InputManager.Instance != null ? InputManager.Instance.MoveInput : Vector3.zero;
     public int FacingDirection { get; private set; } = 1;
+    public bool IsPlayerGrounded { get; private set; } = true;
 
     private void Awake()
     {
@@ -91,6 +92,7 @@ public sealed class PlayerMove : MonoBehaviour
     {
         if (groundCheck == null) return false;
         bool isGrounded = Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer) != null;
+        IsPlayerGrounded = isGrounded;
         animator.SetBool("IsGrounded", isGrounded);
         return isGrounded;
     }
