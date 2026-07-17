@@ -294,13 +294,21 @@ MonoBehaviour:
   preAttackDelay: 0.6
   attackCooldown: 1.2
   attackPosition: {fileID: 6728036206917739254}
+<<<<<<< HEAD:GameJam/Assets/_Project/Materials/Prefabs/Enemy/SoulEnemy.prefab
   attackRange: {x: 1.5, y: 3}
+=======
+  attackRange: {x: 1.5, y: 4}
+>>>>>>> 3e60ea28dfa137bb27973f01e62fb92b177a2d08:GameJam/Assets/_Project/Prefabs/Enemy/SoulEnemy.prefab
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
   animator: {fileID: 7720986141804301412}
   attackDetectPosition: {fileID: 8780163397479821021}
+<<<<<<< HEAD:GameJam/Assets/_Project/Materials/Prefabs/Enemy/SoulEnemy.prefab
   attackDetectRange: {x: 1.5, y: 3}
+=======
+  attackDetectRange: {x: 1.5, y: 4}
+>>>>>>> 3e60ea28dfa137bb27973f01e62fb92b177a2d08:GameJam/Assets/_Project/Prefabs/Enemy/SoulEnemy.prefab
   attackAutomatically: 1
 --- !u!114 &2736565799518536303
 MonoBehaviour:
@@ -342,7 +350,11 @@ Transform:
   m_GameObject: {fileID: 3345110847152012200}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+<<<<<<< HEAD:GameJam/Assets/_Project/Materials/Prefabs/Enemy/SoulEnemy.prefab
   m_LocalPosition: {x: 0.584, y: 0, z: 0}
+=======
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+>>>>>>> 3e60ea28dfa137bb27973f01e62fb92b177a2d08:GameJam/Assets/_Project/Prefabs/Enemy/SoulEnemy.prefab
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

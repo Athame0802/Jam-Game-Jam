@@ -282,7 +282,9 @@ public sealed class PlayerAttack : MonoBehaviour
     private void OnSkillChanged(Skill skill, bool active)
     {
         if (skill == Skill.DokkebiFire)
+        {
             RefreshDamageMultiplier();
+        }
     }
 
     private void RefreshDamageMultiplier()
