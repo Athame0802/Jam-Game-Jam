@@ -74,9 +74,9 @@ GameObject:
   - component: {fileID: 1618578791890581997}
   - component: {fileID: 5707397262577088501}
   - component: {fileID: 2262479018058888126}
-  - component: {fileID: 7858311748170160301}
   - component: {fileID: 7720986141804301412}
   - component: {fileID: 1640225987849032157}
+  - component: {fileID: 6108397086813747803}
   - component: {fileID: 2736565799518536303}
   m_Layer: 7
   m_Name: WarriorEnemy
@@ -144,7 +144,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 12
-  m_Sprite: {fileID: 1192718703, guid: d1ac9bb0b7b7d9b46a6d5687560b3648, type: 3}
+  m_Sprite: {fileID: 188797777, guid: c614802d49089794cb68e11bac03f0a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -191,7 +191,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2, y: 2}
+    oldSize: {x: 1, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -231,33 +231,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   turnGroundCheckDelay: 0.2
---- !u!114 &7858311748170160301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2305723511490422352}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e181ceaf0f30ca241aec2f1b21f76d37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damage: 10
-  preAttackDelay: 1.8
-  attackCooldown: 1.2
-  attackPosition: {fileID: 6728036206917739254}
-  attackRange: {x: 1, y: 4}
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  animator: {fileID: 7720986141804301412}
-  attackDetectPosition: {fileID: 8780163397479821021}
-  attackDetectRange: {x: 4, y: 4}
-  attackAutomatically: 1
-  dashDuration: 1
-  dashSpeed: 10
-  body: {fileID: 1640225987849032157}
 --- !u!95 &7720986141804301412
 Animator:
   serializedVersion: 5
@@ -306,6 +279,30 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &6108397086813747803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2305723511490422352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ed038929234be4787ed32e12b0cf3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage: 10
+  preAttackDelay: 0.6
+  attackCooldown: 1.2
+  attackPosition: {fileID: 6728036206917739254}
+  attackRange: {x: 1.5, y: 1.2}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  animator: {fileID: 0}
+  attackDetectPosition: {fileID: 0}
+  attackDetectRange: {x: 1.5, y: 1.2}
+  attackAutomatically: 1
 --- !u!114 &2736565799518536303
 MonoBehaviour:
   m_ObjectHideFlags: 0
