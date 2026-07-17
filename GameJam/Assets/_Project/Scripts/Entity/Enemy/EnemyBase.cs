@@ -12,7 +12,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     [SerializeField] protected int soulPointReward = 10;
     [SerializeField] protected float speed = 2f;
     [SerializeField] protected PlayerCurrent playerCurrent;
-    [SerializeField] protected PlayerHealth playerHealth;
+    protected PlayerHealth playerHealth;
     [SerializeField] protected float detectionDistance = 6f;
     [SerializeField] protected LayerMask detectionMask;
     [SerializeField, Range(2, 16)] protected int detectionRayCount = 7;
@@ -45,6 +45,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
         Body = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<Collider2D>();
         attackTelegraph = GetComponent<EnemyAttackTelegraphTest>();
+        playerHealth = FindAnyObjectByType<PlayerHealth>();
         // 적 루트의 원래 크기를 보존하면서 이동 방향에 따라 x축 부호만 변경합니다.
         initialScaleX = Mathf.Abs(transform.localScale.x);
         facingDirection = transform.localScale.x >= 0f ? 1 : -1;
