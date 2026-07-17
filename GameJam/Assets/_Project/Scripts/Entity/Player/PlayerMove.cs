@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+/// <summary>수평 이동, 바닥 감지, 기본 점프와 도깨비 이단 점프를 담당합니다.</summary>
 public sealed class PlayerMove : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
@@ -39,6 +40,7 @@ public sealed class PlayerMove : MonoBehaviour
         if (playerCurrent != null) playerCurrent.OnSkillActiveChanged -= OnSkillChanged;
     }
 
+    /// <summary>물리 프레임마다 이동 속도를 적용하고 착지 시 추가 점프 횟수를 충전합니다.</summary>
     private void FixedUpdate()
     {
         Vector3 input = MoveInput;
@@ -48,6 +50,7 @@ public sealed class PlayerMove : MonoBehaviour
         if (IsGrounded()) currentAdditionalJumpCount = additionalJumpCount;
     }
 
+    /// <summary>바닥에서는 기본 점프를, 공중에서는 남은 추가 점프를 사용합니다.</summary>
     private void Jump()
     {
         bool grounded = IsGrounded();

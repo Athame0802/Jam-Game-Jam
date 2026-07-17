@@ -2,6 +2,10 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+/// <summary>
+/// 적의 체력, 순찰, 플레이어 탐색 및 추적, 범위 공격, 피격, 사망 보상을 제공하는 기반 클래스입니다.
+/// 실제 요괴는 이 클래스를 상속하여 고유 동작을 추가할 수 있습니다.
+/// </summary>
 public abstract class EnemyBase : MonoBehaviour, IDamageable
 {
     [SerializeField] protected int health = 30;
@@ -33,6 +37,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         if (playerHealth != null) Player = playerHealth.transform;
     }
 
+    /// <summary>플레이어를 추적하거나 순찰하며 공격 범위에 들어오면 공격을 요청합니다.</summary>
     protected virtual void FixedUpdate()
     {
         if (isDead) return;
@@ -57,6 +62,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         }
     }
 
+    /// <summary>중복 공격을 막고 공격 대기 시간이 포함된 코루틴을 시작합니다.</summary>
     public virtual void Attack()
     {
         if (isAttacking || isDead) return;
@@ -73,6 +79,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         isAttacking = false;
     }
 
+    /// <summary>체력을 감소시키고 짧게 붉게 표시하며 체력이 없으면 Die를 호출합니다.</summary>
     public virtual void TakeDamage(int amount)
     {
         if (isDead || amount <= 0) return;
@@ -88,6 +95,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         if (spriteRenderer != null) spriteRenderer.color = originalColor;
     }
 
+    /// <summary>영혼 포인트를 지급하고 부적 효과를 판정한 후 적 오브젝트를 제거합니다.</summary>
     public virtual void Die()
     {
         if (isDead) return;

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+/// <summary>공격 범위 안의 적을 찾아 기본 공격 피해를 적용하고 도깨비불 배율을 반영합니다.</summary>
 public sealed class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private int damage = 10;
@@ -28,6 +29,7 @@ public sealed class PlayerAttack : MonoBehaviour
         if (playerCurrent != null) playerCurrent.OnSkillActiveChanged -= OnSkillChanged;
     }
 
+    /// <summary>OverlapBox 안에서 IDamageable을 구현한 모든 적에게 계산된 피해를 줍니다.</summary>
     public void Attack()
     {
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;

@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>상점 UI 표시, 스킬 판매 상태, 가격 확인, 영혼 포인트 차감과 구매 처리를 담당합니다.</summary>
 public sealed class ShopManager : MonoBehaviour
 {
     [SerializeField] private int[] skillPrices = new int[5];
@@ -27,6 +28,7 @@ public sealed class ShopManager : MonoBehaviour
     private void Start() => RefreshUI();
     public void ToggleShop() => IsShopOpen = !IsShopOpen;
 
+    /// <summary>상점 열림 여부와 구매한 스킬 상태를 Canvas, 버튼, 판매 표시에 반영합니다.</summary>
     public void RefreshUI()
     {
         if (shopCanvas != null) shopCanvas.SetActive(isShopOpen);
@@ -41,6 +43,7 @@ public sealed class ShopManager : MonoBehaviour
         }
     }
 
+    /// <summary>영혼 포인트가 충분하면 선택한 스킬을 구매하고 활성화합니다.</summary>
     public void Purchase(Skill skill)
     {
         if (playerCurrent == null) return;
@@ -63,6 +66,7 @@ public sealed class ShopManager : MonoBehaviour
         RefreshUI();
     }
 
+    /// <summary>Unity UI Button에서 정수 인덱스로 구매 메서드를 연결할 때 사용합니다.</summary>
     public void PurchaseByIndex(int skillIndex)
     {
         if (System.Enum.IsDefined(typeof(Skill), skillIndex)) Purchase((Skill)skillIndex);
