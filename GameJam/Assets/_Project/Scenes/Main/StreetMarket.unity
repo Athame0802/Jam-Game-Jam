@@ -4461,7 +4461,7 @@ MonoBehaviour:
   soulPointReward: 10
   speed: 2
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
-  playerHealth: {fileID: 496162193}
+  playerHealth: {fileID: 0}
   detectionDistance: 6
   detectionMask:
     serializedVersion: 2
