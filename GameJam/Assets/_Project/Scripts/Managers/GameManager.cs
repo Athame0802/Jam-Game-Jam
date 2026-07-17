@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>외궁 귀환, 게임 시작, 다음 스테이지 이동을 담당하는 씬 관리 싱글톤입니다.</summary>
@@ -6,8 +6,8 @@ public sealed class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [SerializeField, Min(0)] private int outerPalaceSceneIndex;
-    [SerializeField, Min(0)] private int pondGardenSceneIndex = 1;
+    [SerializeField, Min(0)] private int outerPalaceSceneIndex = 1;
+    [SerializeField, Min(0)] private int pondGardenSceneIndex = 2;
 
     private void Awake()
     {

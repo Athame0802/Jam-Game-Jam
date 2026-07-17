@@ -22,6 +22,13 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     [SerializeField] protected LayerMask detectionMask;
     [SerializeField] protected SpriteRenderer spriteRenderer;
 
+    [Header("순찰 낭떠러지 감지")]
+    [Tooltip("지정하면 이 위치에서 아래로 바닥을 검사합니다. 비워두면 전방 거리를 이용합니다.")]
+    [SerializeField] protected Transform groundAheadCheck;
+    [SerializeField, Min(0f)] protected float groundCheckForwardDistance = .5f;
+    [SerializeField, Min(0f)] protected float groundCheckDownDistance = 1f;
+    [SerializeField] protected LayerMask groundLayer = 1 << 10; // 프로젝트의 기본 Ground 레이어
+
     protected Rigidbody2D Body { get; private set; }
     protected Transform Player { get; private set; }
     private bool isAttacking;
@@ -39,7 +46,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         facingDirection = transform.localScale.x >= 0f ? 1 : -1;
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
-        if (playerHealth != null) Player = playerHealth.transform;
     }
 
     /// <summary>플레이어를 추적하거나 순찰하며 공격 범위에 들어오면 공격을 요청합니다.</summary>
@@ -59,9 +65,43 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
             return;
         }
 
-        float direction = Player != null ? Mathf.Sign(Player.position.x - transform.position.x) : moveDirection;
+        float direction;
+        if (Player != null)
+        {
+            direction = Mathf.Sign(Player.position.x - transform.position.x);
+        }
+        else
+        {
+            // 플레이어를 찾지 못한 순찰 상태에서는 발 앞에 바닥이 있는지 확인합니다.
+            if (!HasGroundAhead())
+            {
+                Body.velocity = new Vector2(0f, Body.velocity.y);
+                ReversePatrolDirection();
+                return;
+            }
+
+            direction = moveDirection;
+        }
+
         Body.velocity = new Vector2(direction * speed, Body.velocity.y);
         if (Mathf.Abs(direction) > .01f) SetFacingDirection(direction > 0f ? 1 : -1);
+    }
+
+    /// <summary>현재 순찰 진행 방향의 발 앞에서 아래로 Raycast하여 바닥 존재 여부를 확인합니다.</summary>
+    private bool HasGroundAhead()
+    {
+        Vector2 origin = groundAheadCheck != null
+            ? groundAheadCheck.position
+            : (Vector2)transform.position + Vector2.right * (moveDirection * groundCheckForwardDistance);
+
+        return Physics2D.Raycast(origin, Vector2.down, groundCheckDownDistance, groundLayer).collider != null;
+    }
+
+    /// <summary>낭떠러지나 벽을 만났을 때 순찰 방향과 자식 오브젝트 방향을 함께 반전합니다.</summary>
+    private void ReversePatrolDirection()
+    {
+        moveDirection *= -1;
+        SetFacingDirection(moveDirection);
     }
 
     /// <summary>적 루트와 모든 자식 오브젝트가 이동 방향을 바라보도록 좌우 반전합니다.</summary>
@@ -77,15 +117,25 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
 
     protected virtual void FindPlayer()
     {
-        if (Player != null) return;
         RaycastHit2D right = Physics2D.Raycast(transform.position, Vector2.right, detectionDistance, detectionMask);
         RaycastHit2D left = Physics2D.Raycast(transform.position, Vector2.left, detectionDistance, detectionMask);
-        Collider2D found = right.collider != null && right.collider.CompareTag("Player") ? right.collider : left.collider;
-        if (found != null)
+
+        PlayerHealth detectedPlayer = GetDetectedPlayer(right);
+        if (detectedPlayer == null) detectedPlayer = GetDetectedPlayer(left);
+
+        // 매 프레임 감지 결과를 갱신하여 범위 밖의 플레이어를 계속 추적하지 않게 합니다.
+        Player = detectedPlayer != null ? detectedPlayer.transform : null;
+        if (detectedPlayer != null)
         {
-            Player = found.transform;
-            if (playerHealth == null) found.TryGetComponent(out playerHealth);
+            playerHealth = detectedPlayer;
         }
+    }
+
+    /// <summary>Raycast가 맞은 Collider 또는 부모에서 PlayerHealth를 찾아 반환합니다.</summary>
+    private PlayerHealth GetDetectedPlayer(RaycastHit2D hit)
+    {
+        if (hit.collider == null) return null;
+        return hit.collider.GetComponentInParent<PlayerHealth>();
     }
 
     /// <summary>중복 공격을 막고 공격 대기 시간이 포함된 코루틴을 시작합니다.</summary>
@@ -145,7 +195,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
 
     protected virtual void OnCollisionEnter2D(Collision2D collision)
     {
-        if (Player == null && !collision.collider.CompareTag("Player")) moveDirection *= -1;
+        if (Player == null && !collision.collider.CompareTag("Player")) ReversePatrolDirection();
     }
 
     protected virtual void OnDrawGizmosSelected()
@@ -155,5 +205,11 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         Gizmos.color = Color.yellow;
         Gizmos.DrawLine(transform.position, transform.position + Vector3.right * detectionDistance);
         Gizmos.DrawLine(transform.position, transform.position + Vector3.left * detectionDistance);
+
+        Vector3 groundOrigin = groundAheadCheck != null
+            ? groundAheadCheck.position
+            : transform.position + Vector3.right * (moveDirection * groundCheckForwardDistance);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawLine(groundOrigin, groundOrigin + Vector3.down * groundCheckDownDistance);
     }
 }
