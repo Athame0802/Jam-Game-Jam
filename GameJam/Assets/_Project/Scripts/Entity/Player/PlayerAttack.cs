@@ -10,12 +10,15 @@ public sealed class PlayerAttack : MonoBehaviour
     [SerializeField] private Vector2 attackSize = Vector2.one;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField, Min(0f)] private float evadeCounterRange = 2f;
+    [SerializeField, Min(0f)] private float evadeCounterRangePadding = .35f;
 
     [Header("Timed Evade")]
     [SerializeField] private PlayerMove playerMove;
+    [SerializeField] private PlayerHealth playerHealth;
     [SerializeField, Min(0f)] private float successfulEvadeCooldown = .2f;
     [SerializeField, Min(0f)] private float failedEvadeCooldown = 3f;
     [SerializeField, Min(1f)] private float successfulEvadeAttackMultiplier = 1.5f;
+    [SerializeField, Min(0f)] private float successfulEvadeInvincibility = 1f;
 
     private float nextEvadeTime;
     private bool hasSuccessfulEvadeAttackBonus;
@@ -29,10 +32,12 @@ public sealed class PlayerAttack : MonoBehaviour
     public int CurrentDamage => Mathf.RoundToInt(damage * damageMultiplier);
     public float EvadeCooldownRemaining => Mathf.Max(0f, nextEvadeTime - Time.time);
     public bool HasSuccessfulEvadeAttackBonus => hasSuccessfulEvadeAttackBonus;
+    public bool IsDokkebiFireActive => playerCurrent != null && playerCurrent.IsSkillActive(Skill.DokkebiFire);
 
     private void Awake()
     {
         if (playerMove == null) playerMove = GetComponent<PlayerMove>();
+        if (playerHealth == null) playerHealth = GetComponent<PlayerHealth>();
     }
 
     private void OnEnable()
@@ -69,21 +74,38 @@ public sealed class PlayerAttack : MonoBehaviour
 
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, attackSize, 0f, enemyLayer);
-        float evadeMultiplier = hasSuccessfulEvadeAttackBonus ? successfulEvadeAttackMultiplier : 1f;
+        bool usesEvadeBonus = hasSuccessfulEvadeAttackBonus;
+        bool usesDokkebiFire = IsDokkebiFireActive;
+        float evadeMultiplier = usesEvadeBonus ? successfulEvadeAttackMultiplier : 1f;
         int finalDamage = Mathf.RoundToInt(damage * damageMultiplier * evadeMultiplier);
+        DamagePopupType popupType = GetDamagePopupType(usesDokkebiFire, usesEvadeBonus);
         hasSuccessfulEvadeAttackBonus = false;
 
         foreach (Collider2D hit in hits)
-            if (hit.TryGetComponent(out IDamageable target)) target.TakeDamage(finalDamage);
+        {
+            if (!hit.TryGetComponent(out IDamageable target)) continue;
+
+            if (target is IDamageableWithPopup styledTarget)
+                styledTarget.TakeDamage(finalDamage, popupType);
+            else
+                target.TakeDamage(finalDamage);
+        }
+    }
+
+    private static DamagePopupType GetDamagePopupType(bool usesDokkebiFire, bool usesEvadeBonus)
+    {
+        if (usesDokkebiFire && usesEvadeBonus) return DamagePopupType.DokkebiFireAndEvade;
+        if (usesDokkebiFire) return DamagePopupType.DokkebiFire;
+        if (usesEvadeBonus) return DamagePopupType.Evade;
+        return DamagePopupType.Normal;
     }
 
     private void TryEvadeCounter()
     {
         if (Time.time < nextEvadeTime) return;
 
-        animator.SetTrigger("Dodge");
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, evadeCounterRange, enemyLayer);
+        float effectiveEvadeRange = evadeCounterRange + evadeCounterRangePadding;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, effectiveEvadeRange, enemyLayer);
         EnemyAttackTelegraphTest closestEnemy = null;
         float closestDistance = float.MaxValue;
 
@@ -100,7 +122,12 @@ public sealed class PlayerAttack : MonoBehaviour
         }
 
         bool succeeded = closestEnemy != null && closestEnemy.TryEvade();
-        if (succeeded) hasSuccessfulEvadeAttackBonus = true;
+        if (succeeded)
+        {
+            hasSuccessfulEvadeAttackBonus = true;
+            if (playerHealth != null)
+                playerHealth.GrantInvincibility(successfulEvadeInvincibility);
+        }
 
         if (playerMove != null) playerMove.Backstep();
         nextEvadeTime = Time.time + (succeeded ? successfulEvadeCooldown : failedEvadeCooldown);
@@ -121,6 +148,6 @@ public sealed class PlayerAttack : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(attackPosition != null ? attackPosition.position : transform.position, attackSize);
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, evadeCounterRange);
+        Gizmos.DrawWireSphere(transform.position, evadeCounterRange + evadeCounterRangePadding);
     }
 }
