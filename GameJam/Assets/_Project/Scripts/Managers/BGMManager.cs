@@ -1,19 +1,33 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public enum BGMTrack
+{
+    Main = 0,
+    Gameplay = 1,
+    Boss = 2,
+    Count = 3
+}
 
 /// <summary>
-/// 씬이 바뀌어도 유지되며 BGM을 반복 재생하고 부드럽게 교체하는 싱글톤입니다.
-/// 각 씬에 이 컴포넌트를 배치하면 새 씬의 설정을 기존 인스턴스가 이어받습니다.
+/// 씬 이름에 맞는 BGM을 반복 재생하고 곡이 바뀔 때 부드럽게 교체합니다.
+/// 어느 씬에서 시작해도 자동으로 생성되어 유지됩니다.
 /// </summary>
+[DefaultExecutionOrder(-900)]
 [DisallowMultipleComponent]
 [RequireComponent(typeof(AudioSource))]
 public sealed class BGMManager : MonoBehaviour
 {
+    private const string DefaultLibraryPath = "DefaultBGMLibrary";
+
     public static BGMManager Instance { get; private set; }
 
     [Header("BGM")]
     [SerializeField] private AudioClip bgmClip;
+    [SerializeField] private BGMLibrary bgmLibrary;
     [SerializeField] private bool playOnStart = true;
+    [SerializeField] private bool selectClipByScene = true;
     [SerializeField] private bool loop = true;
     [SerializeField] private bool restartIfSameClip;
 
@@ -29,6 +43,22 @@ public sealed class BGMManager : MonoBehaviour
     public bool IsPlaying => audioSource != null && audioSource.isPlaying;
     public float Volume => volume;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (Instance != null) return;
+
+        GameObject managerObject = new GameObject(nameof(BGMManager));
+        managerObject.AddComponent<AudioSource>();
+        managerObject.AddComponent<BGMManager>();
+    }
+
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
@@ -37,8 +67,7 @@ public sealed class BGMManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Instance.ApplySceneSettings(this);
-
-            if (playOnStart && bgmClip != null)
+            if (!selectClipByScene && playOnStart && bgmClip != null)
                 Instance.Play(bgmClip, restartIfSameClip);
 
             Destroy(gameObject);
@@ -47,49 +76,90 @@ public sealed class BGMManager : MonoBehaviour
 
         Instance = this;
         transform.SetParent(null);
-        DontDestroyOnLoad(gameObject);
+        if (Application.isPlaying)
+            DontDestroyOnLoad(gameObject);
+
+        if (bgmLibrary == null)
+            bgmLibrary = Resources.Load<BGMLibrary>(DefaultLibraryPath);
+
+        SceneManager.sceneLoaded += HandleSceneLoaded;
     }
 
     private void Start()
     {
-        if (Instance == this && playOnStart)
+        if (Instance != this || !playOnStart || audioSource.isPlaying)
+            return;
+
+        if (selectClipByScene)
+            PlayForScene(SceneManager.GetActiveScene());
+        else
             PlaySelected();
     }
 
     private void OnDestroy()
     {
-        if (Instance == this)
-            Instance = null;
+        if (Instance != this) return;
+
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        Instance = null;
     }
 
-    /// <summary>인스펙터의 BGM Clip에 등록한 곡을 재생합니다.</summary>
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (Instance == this && playOnStart && selectClipByScene)
+            PlayForScene(scene);
+    }
+
+    private void PlayForScene(Scene scene)
+    {
+        if (bgmLibrary == null)
+            return;
+
+        BGMTrack track = GetTrackForScene(scene.name);
+        AudioClip clip = bgmLibrary.GetClip(track);
+        if (clip != null)
+            Play(clip, restartIfSameClip);
+    }
+
+    private static BGMTrack GetTrackForScene(string sceneName)
+    {
+        switch (sceneName)
+        {
+            case "Tutorial":
+            case "PondGarden":
+            case "BanquetHall":
+            case "RoyalResidence":
+                return BGMTrack.Gameplay;
+
+            case "ThroneRoom":
+                return BGMTrack.Boss;
+
+            case "Title":
+            case "OpeningCutscene":
+            case "StreetMarket":
+            case "Ending":
+            default:
+                return BGMTrack.Main;
+        }
+    }
+
     public void PlaySelected()
     {
-        if (bgmClip == null)
-        {
-            Debug.LogWarning("BGM Clip이 지정되지 않았습니다.", this);
-            return;
-        }
-
-        Play(bgmClip, restartIfSameClip);
+        if (bgmClip != null)
+            Play(bgmClip, restartIfSameClip);
     }
 
-    /// <summary>지정한 곡을 페이드 전환하여 재생합니다.</summary>
     public void Play(AudioClip clip) => Play(clip, false);
 
     public void Play(AudioClip clip, bool restartIfSame)
     {
-        if (clip == null)
-        {
-            Debug.LogWarning("재생할 BGM AudioClip이 없습니다.", this);
+        if (clip == null || audioSource == null)
             return;
-        }
 
         bgmClip = clip;
         BeginTransition(PlayRoutine(clip, restartIfSame));
     }
 
-    /// <summary>현재 BGM을 페이드 아웃한 뒤 정지합니다.</summary>
     public void Stop()
     {
         if (audioSource == null || (!audioSource.isPlaying && audioSource.clip == null))
@@ -110,15 +180,15 @@ public sealed class BGMManager : MonoBehaviour
 
         if (audioSource.clip != null)
             audioSource.UnPause();
+        else if (selectClipByScene)
+            PlayForScene(SceneManager.GetActiveScene());
         else
             PlaySelected();
     }
 
-    /// <summary>0~1 범위로 BGM 목표 음량을 변경합니다.</summary>
     public void SetVolume(float value)
     {
         volume = Mathf.Clamp01(value);
-
         if (transitionRoutine == null && audioSource != null)
             audioSource.volume = volume;
     }
@@ -130,6 +200,8 @@ public sealed class BGMManager : MonoBehaviour
         fadeOutDuration = sceneManager.fadeOutDuration;
         fadeInDuration = sceneManager.fadeInDuration;
 
+        if (sceneManager.bgmLibrary != null)
+            bgmLibrary = sceneManager.bgmLibrary;
         if (audioSource != null)
             audioSource.loop = loop;
     }
