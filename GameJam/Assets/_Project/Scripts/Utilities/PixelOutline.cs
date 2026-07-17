@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class PixelOutline : MonoBehaviour
 {
-    [SerializeField] private Color outlineColor = Color.black;
+    [SerializeField] protected Color outlineColor = Color.black;
     [SerializeField, Min(1)] private int thickness = 1;
     [SerializeField] private bool includeDiagonals = true;
 
@@ -32,7 +32,7 @@ public class PixelOutline : MonoBehaviour
         new( 1,  1)
     };
 
-    private void Awake()
+    protected virtual void Awake()
     {
         source = GetComponent<SpriteRenderer>();
         CreateOutline();

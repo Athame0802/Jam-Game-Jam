@@ -51,6 +51,8 @@ GameObject:
   - component: {fileID: 8326038925375676156}
   - component: {fileID: -7842213123002341691}
   - component: {fileID: 8616060954655422392}
+  - component: {fileID: 7041462839051173201}
+  - component: {fileID: 7041462839051173202}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -246,6 +248,42 @@ MonoBehaviour:
   health: 100
   invincibilityTime: 1
   spriteRenderer: {fileID: 6240709341913871026}
+  deathScreen: {fileID: 7041462839051173201}
+--- !u!114 &7041462839051173201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155868734054578807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5ea7c2f59a64ed2a8199c866ab6bd9e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  fadeDuration: 0.35
+  displayDuration: 2.2
+  fallbackLobbySceneIndex: 2
+  soulIcon: {fileID: 21300000, guid: 1df3f9f59c298ff4b8b8d433b0a776b4, type: 3}
+  overlayColor: {r: 0.005, g: 0.012, b: 0.025, a: 0.94}
+  panelColor: {r: 0.018, g: 0.055, b: 0.085, a: 0.98}
+  borderColor: {r: 0.88, g: 0.53, b: 0.16, a: 1}
+  titleColor: {r: 0.72, g: 0.92, b: 1, a: 1}
+--- !u!114 &7041462839051173202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155868734054578807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe64ebce2254fadafc412e69b40ef1e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  playerHealth: {fileID: 622119626355720558}
+  distanceBelowView: 1.75
+  fallbackDeathY: -30
 --- !u!114 &6948375514144757780
 MonoBehaviour:
   m_ObjectHideFlags: 0
