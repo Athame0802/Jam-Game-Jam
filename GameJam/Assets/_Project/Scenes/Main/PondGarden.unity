@@ -316,10 +316,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -19.525774, y: 9.563901}
-      - {x: -19.526016, y: -6.635549}
-      - {x: 9.12826, y: -6.58926}
-      - {x: 9.101849, y: 9.466482}
+    - - {x: -20.214817, y: 3.8792934}
+      - {x: -20.15001, y: -6.9475465}
+      - {x: 116.77592, y: -7.011654}
+      - {x: 116.78873, y: 3.8831325}
   m_UseDelaunayMesh: 0
 --- !u!4 &386264397
 Transform:
@@ -3888,7 +3888,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 5.4921875
+  orthographic size: 4.21875
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -3949,8 +3949,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0fe99f39933c7e498d1ce51a0c7afbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  outerPalaceSceneIndex: 1
-  pondGardenSceneIndex: 2
+  outerPalaceSceneIndex: 2
+  pondGardenSceneIndex: 3
 --- !u!4 &1803768606
 Transform:
   m_ObjectHideFlags: 0

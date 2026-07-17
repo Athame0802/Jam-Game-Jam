@@ -13,6 +13,7 @@ public sealed class Interactable : MonoBehaviour
     [Header("안내 스프라이트")]
     [SerializeField] private Sprite interactionSprite;
     [SerializeField] private Vector3 spritePosition;
+    [SerializeField] private int spriteSortingOrder = 15;
     [Tooltip("안내 스프라이트의 가로 및 세로 배율입니다.")]
     [SerializeField] private Vector2 spriteSize = Vector2.one;
 
@@ -31,6 +32,7 @@ public sealed class Interactable : MonoBehaviour
         prompt.transform.localScale = new Vector3(spriteSize.x, spriteSize.y, 1f);
         promptRenderer = prompt.AddComponent<SpriteRenderer>();
         promptRenderer.sprite = interactionSprite;
+        promptRenderer.sortingOrder = spriteSortingOrder;
         promptRenderer.enabled = false;
     }
 

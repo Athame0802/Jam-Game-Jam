@@ -881,8 +881,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0fe99f39933c7e498d1ce51a0c7afbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  outerPalaceSceneIndex: 1
-  pondGardenSceneIndex: 2
+  outerPalaceSceneIndex: 2
+  pondGardenSceneIndex: 3
 --- !u!114 &1480453882
 MonoBehaviour:
   m_ObjectHideFlags: 0

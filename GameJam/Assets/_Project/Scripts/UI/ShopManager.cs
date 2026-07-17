@@ -32,10 +32,15 @@ public sealed class ShopManager : MonoBehaviour
     /// <summary>상점 열림 여부와 구매한 스킬 상태를 Canvas, 버튼, 판매 표시에 반영합니다.</summary>
     public void RefreshUI()
     {
-        if (shopCanvas != null && basicUICanvas != null) {
+        if (shopCanvas != null)
             shopCanvas.SetActive(isShopOpen);
+
+        if (basicUICanvas != null)
             basicUICanvas.SetActive(!isShopOpen);
-        }
+
+        if (InputManager.Instance != null)
+            InputManager.Instance.SetGameplayInputEnabled(!isShopOpen);
+
         if (!isShopOpen || playerCurrent == null) return;
 
 
@@ -46,6 +51,13 @@ public sealed class ShopManager : MonoBehaviour
             if (i < soldIndicators.Length && soldIndicators[i] != null) soldIndicators[i].SetActive(sold);
             if (i < purchaseButtons.Length && purchaseButtons[i] != null) purchaseButtons[i].interactable = !sold;
         }
+    }
+
+    private void OnDisable()
+    {
+        // 상점이 열린 상태에서 씬이 바뀌거나 오브젝트가 꺼져도 입력 잠금이 남지 않게 합니다.
+        if (InputManager.Instance != null)
+            InputManager.Instance.SetGameplayInputEnabled(true);
     }
 
     /// <summary>영혼 포인트가 충분하면 선택한 스킬을 구매하고 활성화합니다.</summary>
