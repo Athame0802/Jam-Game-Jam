@@ -106,11 +106,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fk-Sheet_0
+      name: King_Idle_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea6f1e96231bb9f4a85f763de9286b76
-      internalID: -2109006312
+      spriteID: 6681c985cddf3f249a6b353d9cdd8b4b
+      internalID: -1781436978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fk-Sheet_1
+      name: King_Idle_1
       rect:
         serializedVersion: 2
         x: 164
@@ -145,14 +158,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaca06148db770f4ea582e75e741e695
-      internalID: -48867950
+      spriteID: f1484e2eca4a71d41a3ca5deabe07eed
+      internalID: -279175216
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fk-Sheet_2
+      name: King_Idle_2
       rect:
         serializedVersion: 2
         x: 328
@@ -166,14 +179,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1b64d1b314d4d741bc180a810e2f904
-      internalID: 1403129224
+      spriteID: 2e8ac7a616a9e634ca006a11d1270fe5
+      internalID: 1559712074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fk-Sheet_3
+      name: King_Idle_3
       rect:
         serializedVersion: 2
         x: 492
@@ -187,14 +200,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c947e5a42c598444f81f9ad126cafd52
-      internalID: 1341383399
+      spriteID: c3cf4e6f330747f4497ea9b8c0cba247
+      internalID: 1060762999
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fk-Sheet_4
+      name: King_Idle_4
       rect:
         serializedVersion: 2
         x: 656
@@ -208,14 +221,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 11738c1081924c245a91b7a585e360d3
-      internalID: 221575692
+      spriteID: 9c657ce93665a924188547b72af7936f
+      internalID: -708572431
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: fk-Sheet_5
+      name: King_Idle_5
       rect:
         serializedVersion: 2
         x: 820
@@ -229,8 +242,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81a74ad709377c641a415d8177635b54
-      internalID: -1273582110
+      spriteID: 4094a30574de4984496bd8bcee96260e
+      internalID: -282298999
       vertices: []
       indices: 
       edges: []
@@ -246,12 +259,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      fk-Sheet_0: -2109006312
-      fk-Sheet_1: -48867950
-      fk-Sheet_2: 1403129224
-      fk-Sheet_3: 1341383399
-      fk-Sheet_4: 221575692
-      fk-Sheet_5: -1273582110
+      King_Idle_0: -1781436978
+      King_Idle_1: -279175216
+      King_Idle_2: 1559712074
+      King_Idle_3: 1060762999
+      King_Idle_4: -708572431
+      King_Idle_5: -282298999
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

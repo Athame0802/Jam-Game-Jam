@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// PlayerAttack의 공격 실행 이벤트를 감지해
@@ -8,19 +10,13 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public sealed class PlayerAttackSFX : MonoBehaviour
 {
-    [Header("Attack Component")]
-    [Tooltip("감지할 PlayerAttack입니다. 같은 오브젝트에 있으면 자동으로 찾습니다.")]
+    [Header("Attack")]
     [SerializeField] private PlayerAttack playerAttack;
 
-    [Header("Attack SFX")]
-    [Tooltip("공격할 때 재생할 효과음입니다.")]
-    [SerializeField] private AudioClip attackClip;
-
-    [SerializeField, Range(0f, 1f)]
-    private float volume = 1f;
-
-    [Header("Audio Source")]
-    [Tooltip("효과음을 출력할 AudioSource입니다. 비워두면 자동으로 찾습니다.")]
+    [Header("SFX")]
+    [FormerlySerializedAs("attackClip")]
+    [SerializeField] private AudioClip dokkebiFireClip;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
     [SerializeField] private AudioSource audioSource;
 
     [Header("Weapon Glow")]
@@ -86,13 +82,10 @@ public sealed class PlayerAttackSFX : MonoBehaviour
 
     private void OnEnable()
     {
+        FindPlayerAttack();
         if (playerAttack == null)
         {
-            Debug.LogWarning(
-                $"{name}: PlayerAttack이 연결되지 않았습니다.",
-                this
-            );
-
+            Debug.LogWarning($"{name}: PlayerAttack을 찾지 못했습니다.", this);
             return;
         }
 

@@ -53,6 +53,7 @@ GameObject:
   - component: {fileID: 8616060954655422392}
   - component: {fileID: 7041462839051173201}
   - component: {fileID: 7041462839051173202}
+  - component: {fileID: 7041462839051173203}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -232,6 +233,29 @@ MonoBehaviour:
   successfulEvadeInvincibility: 1
   animator: {fileID: 6310098848961491669}
   attackCooldown: 0.5
+  dokkebiFireVfx: {fileID: 7041462839051173203}
+--- !u!114 &7041462839051173203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155868734054578807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f37ea62f65894e16940318044b4e401b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  effectPrefab: {fileID: 0}
+  effectParent: {fileID: 0}
+  localPosition: {x: 0, y: 0, z: 0}
+  glowColor: {r: 0.05, g: 0.45, b: 1, a: 1}
+  glowIntensity: 1.8
+  glowRadius: 2
+  particlesPerSecond: 18
+  particleLifetime: {x: 0.4, y: 0.9}
+  particleSize: {x: 0.04, y: 0.12}
+  particleSpeed: {x: 0.15, y: 0.65}
 --- !u!114 &622119626355720558
 MonoBehaviour:
   m_ObjectHideFlags: 0
