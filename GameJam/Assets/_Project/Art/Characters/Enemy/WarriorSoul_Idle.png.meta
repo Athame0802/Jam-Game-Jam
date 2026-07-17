@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -106,11 +106,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 856567s-Sheet_0
+      name: WarriorSoul_Idle_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3897600cee11bea429238346d234849a
-      internalID: -1606641322
+      spriteID: abfe0ac0c5ec0c74993f37efc691335a
+      internalID: 1192718703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 856567s-Sheet_1
+      name: WarriorSoul_Idle_1
       rect:
         serializedVersion: 2
         x: 128
@@ -145,14 +158,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a2c05ce82229e3d4c8f6620b7ae84e83
-      internalID: 1382767547
+      spriteID: 75179ba800691414ab723d47c74ef935
+      internalID: -1636468691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 856567s-Sheet_2
+      name: WarriorSoul_Idle_2
       rect:
         serializedVersion: 2
         x: 256
@@ -166,14 +179,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 101513fdf19cc96468fc143c91d1821c
-      internalID: 163617509
+      spriteID: 338a13f3f55069e47b69c9c28f5ce3dc
+      internalID: -1806158101
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 856567s-Sheet_3
+      name: WarriorSoul_Idle_3
       rect:
         serializedVersion: 2
         x: 384
@@ -187,8 +200,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ea8b9719f416f448ba8b529fe224ed3
-      internalID: -1371589962
+      spriteID: 73c937f4b67249644a90e16a90b57d47
+      internalID: 1785544509
       vertices: []
       indices: 
       edges: []
@@ -204,10 +217,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      856567s-Sheet_0: -1606641322
-      856567s-Sheet_1: 1382767547
-      856567s-Sheet_2: 163617509
-      856567s-Sheet_3: -1371589962
+      WarriorSoul_Idle_0: 1192718703
+      WarriorSoul_Idle_1: -1636468691
+      WarriorSoul_Idle_2: -1806158101
+      WarriorSoul_Idle_3: 1785544509
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
