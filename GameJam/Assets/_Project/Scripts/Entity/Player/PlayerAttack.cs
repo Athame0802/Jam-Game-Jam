@@ -1,4 +1,4 @@
-﻿+using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>공격 범위 안의 적을 찾아 기본 공격 피해를 적용하고 도깨비불 배율을 반영합니다.</summary>
 public sealed class PlayerAttack : MonoBehaviour
@@ -19,7 +19,6 @@ public sealed class PlayerAttack : MonoBehaviour
 
     private float nextEvadeTime;
     private bool hasSuccessfulEvadeAttackBonus;
-    [SerializeField] private PlayerMove playerMove;
     [SerializeField] private Animator animator;
     [Tooltip("공격 후 다음 공격이 가능해질 때까지의 시간입니다.")]
     [SerializeField, Min(0f)] private float attackCooldown = 1f;

@@ -137,6 +137,8 @@ public sealed class PlayerMove : MonoBehaviour
 
         body.velocity = new Vector2(0f, body.velocity.y);
         isBackstepping = false;
+    }
+
     /// <summary>점프 키를 놓았을 때 공중이라면 중력을 높여 더 빠르게 낙하하게 합니다.</summary>
     private void OnJumpReleased()
     {
