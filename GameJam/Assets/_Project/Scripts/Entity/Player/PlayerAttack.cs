@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿+using UnityEngine;
 
 /// <summary>공격 범위 안의 적을 찾아 기본 공격 피해를 적용하고 도깨비불 배율을 반영합니다.</summary>
 public sealed class PlayerAttack : MonoBehaviour
@@ -19,6 +19,12 @@ public sealed class PlayerAttack : MonoBehaviour
 
     private float nextEvadeTime;
     private bool hasSuccessfulEvadeAttackBonus;
+    [SerializeField] private PlayerMove playerMove;
+    [SerializeField] private Animator animator;
+    [Tooltip("공격 후 다음 공격이 가능해질 때까지의 시간입니다.")]
+    [SerializeField, Min(0f)] private float attackCooldown = 1f;
+
+    private float nextAttackTime;
 
     /// <summary>도깨비불 스킬 배율까지 적용된 현재 최종 공격력입니다.</summary>
     public int CurrentDamage => Mathf.RoundToInt(damage * damageMultiplier);
@@ -56,6 +62,12 @@ public sealed class PlayerAttack : MonoBehaviour
     /// <summary>OverlapBox 안에서 IDamageable을 구현한 모든 적에게 계산된 피해를 줍니다.</summary>
     public void Attack()
     {
+        if (Time.time < nextAttackTime) return;
+        if (playerMove != null && !playerMove.IsPlayerGrounded) return;
+
+        nextAttackTime = Time.time + attackCooldown;
+        animator?.SetTrigger("Attack");
+
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, attackSize, 0f, enemyLayer);
         float evadeMultiplier = hasSuccessfulEvadeAttackBonus ? successfulEvadeAttackMultiplier : 1f;
