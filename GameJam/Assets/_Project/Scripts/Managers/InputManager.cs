@@ -9,6 +9,7 @@ public sealed class InputManager : MonoBehaviour
     public Vector3 MoveInput { get; private set; }
     public event Action JumpPressed;
     public event Action AttackPressed;
+    public event Action EvadePressed;
 
     private void Awake()
     {
@@ -29,5 +30,6 @@ public sealed class InputManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space)) JumpPressed?.Invoke();
         if (Input.GetKeyDown(KeyCode.Mouse0)) AttackPressed?.Invoke();
+        if (Input.GetKeyDown(KeyCode.F)) EvadePressed?.Invoke();
     }
 }
