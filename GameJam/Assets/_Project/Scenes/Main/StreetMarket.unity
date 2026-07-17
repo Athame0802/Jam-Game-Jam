@@ -700,7 +700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
-  jumpPower: 10
+  jumpPower: 8
   groundCheck: {fileID: 640916000}
   groundCheckSize: {x: 0.5, y: 0.1}
   groundLayer:
@@ -741,10 +741,13 @@ MonoBehaviour:
   damageMultiplier: 1
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
   attackPosition: {fileID: 950659158}
-  attackSize: {x: 1, y: 2.5}
+  attackSize: {x: 5, y: 3}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  playerMove: {fileID: 496162179}
+  animator: {fileID: 496162186}
+  attackCooldown: 0.5
 --- !u!50 &496162182
 Rigidbody2D:
   serializedVersion: 4
@@ -813,7 +816,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 50
-  m_Sprite: {fileID: -2069134388, guid: 36ce3554ee3f5b94f86461d245c1e43b, type: 3}
+  m_Sprite: {fileID: -316759831, guid: 04d3e1d66fb05ad41a614a2acf38dca5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -876,8 +879,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.30486667}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.15625, y: 2.15625}
+    pivot: {x: 0.25, y: 0.5}
+    oldSize: {x: 4, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -963,7 +966,7 @@ Transform:
   m_GameObject: {fileID: 950659157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -0.25, z: 0}
+  m_LocalPosition: {x: 1, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
