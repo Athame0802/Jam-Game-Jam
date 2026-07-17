@@ -61,6 +61,7 @@ public sealed class PlayerMove : MonoBehaviour
     private void Update()
     {
         animator.SetFloat("Speed", Mathf.Abs(MoveInput.x));
+        animator.SetFloat("VerticalSpeed", body.velocity.y);
     }
 
     /// <summary>
@@ -89,7 +90,9 @@ public sealed class PlayerMove : MonoBehaviour
     private bool IsGrounded()
     {
         if (groundCheck == null) return false;
-        return Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer) != null;
+        bool isGrounded = Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer) != null;
+        animator.SetBool("IsGrounded", isGrounded);
+        return isGrounded;
     }
 
     private void OnSkillChanged(Skill skill, bool active)
