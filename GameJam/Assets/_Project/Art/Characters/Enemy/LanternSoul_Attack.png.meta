@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -106,11 +106,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: COOL-Sheet_0
+      name: LanternSoul_Attack_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e7128e938658bd478dee1d99f0bc38a
-      internalID: -819952900
+      spriteID: 6004059530f427641ab370f5f15b61c5
+      internalID: 360622391
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_1
+      name: LanternSoul_Attack_1
       rect:
         serializedVersion: 2
         x: 128
@@ -145,14 +158,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eed41bfb01840564e82910deb88fb85e
-      internalID: 364113483
+      spriteID: 9dff4447acce715458261225fee96a33
+      internalID: 1712595617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_2
+      name: LanternSoul_Attack_2
       rect:
         serializedVersion: 2
         x: 256
@@ -166,14 +179,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9872b0cd86cbfc34aa5e0370fd7766f4
-      internalID: 1590909288
+      spriteID: 5fc686c165738d946a2bedcc80af5964
+      internalID: 658487857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_3
+      name: LanternSoul_Attack_3
       rect:
         serializedVersion: 2
         x: 384
@@ -187,14 +200,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b2e6b9989f5379448cbb9fa5147e0de
-      internalID: 1015660802
+      spriteID: c1eca40b8074daa4f8bf818fcc29e461
+      internalID: 1027041427
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_4
+      name: LanternSoul_Attack_4
       rect:
         serializedVersion: 2
         x: 512
@@ -208,14 +221,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9e39eaff4b2f694485158ba020c0499
-      internalID: 1013006802
+      spriteID: 1a5ce8392f5669442add7f2992da7ea9
+      internalID: -1622500972
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_5
+      name: LanternSoul_Attack_5
       rect:
         serializedVersion: 2
         x: 640
@@ -229,14 +242,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 853f7f1318bf74040aaccbb44289a3ce
-      internalID: -1794858395
+      spriteID: 8f0587c54015b1f4f92a66607d543023
+      internalID: -651830400
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_6
+      name: LanternSoul_Attack_6
       rect:
         serializedVersion: 2
         x: 768
@@ -250,14 +263,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50553b621e85a56459db7c7c343a1b44
-      internalID: -1796321934
+      spriteID: 17fb562628b243744983d8075ed50c9e
+      internalID: -401572322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_7
+      name: LanternSoul_Attack_7
       rect:
         serializedVersion: 2
         x: 896
@@ -271,14 +284,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4253cab3db815d547a4f1dbf425167c7
-      internalID: -761787410
+      spriteID: 8c2f1cf6152270249992095badb4e651
+      internalID: 1714995926
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_8
+      name: LanternSoul_Attack_8
       rect:
         serializedVersion: 2
         x: 1024
@@ -292,14 +305,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3160757dc345533439d6e07fc6cd5dc1
-      internalID: -923481280
+      spriteID: 35b283a7d69b41742ade3dde0bb4d9c3
+      internalID: 775701056
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_9
+      name: LanternSoul_Attack_9
       rect:
         serializedVersion: 2
         x: 1152
@@ -313,14 +326,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2cb41b58e3309b4584c5c167ac25b5f
-      internalID: -1154812625
+      spriteID: e0c102ba36fa05c4396884ed7db0fc8d
+      internalID: 1678774541
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_10
+      name: LanternSoul_Attack_10
       rect:
         serializedVersion: 2
         x: 1280
@@ -334,14 +347,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 77b9ef3302108be43b3b0511b5410988
-      internalID: 1637114295
+      spriteID: a85cb9a257925874b9bd69d0da57a0de
+      internalID: -973214595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_11
+      name: LanternSoul_Attack_11
       rect:
         serializedVersion: 2
         x: 1408
@@ -355,14 +368,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e305d3d27f91cb24d8835559ace3d4bd
-      internalID: 477967002
+      spriteID: ed3f3fed2187ceb4cbd31e8d699327bb
+      internalID: 1513662734
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_12
+      name: LanternSoul_Attack_12
       rect:
         serializedVersion: 2
         x: 1536
@@ -376,14 +389,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb664ce475a26524f95202cf4fec420d
-      internalID: -1072704434
+      spriteID: d94ffc86dcc84754a82c3ecb9d024ec9
+      internalID: 687984911
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_13
+      name: LanternSoul_Attack_13
       rect:
         serializedVersion: 2
         x: 1664
@@ -397,14 +410,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d2faa8f9cf553b4b998a499263e0443
-      internalID: 131313189
+      spriteID: 792e7eae8b1522b46849d35be403f622
+      internalID: -1593172109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_14
+      name: LanternSoul_Attack_14
       rect:
         serializedVersion: 2
         x: 1792
@@ -418,14 +431,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb29cfa095a2fbd4d87260f91245e100
-      internalID: 657424678
+      spriteID: aab73a87a0480f446a4bec6edc779cff
+      internalID: -346857829
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_15
+      name: LanternSoul_Attack_15
       rect:
         serializedVersion: 2
         x: 1920
@@ -439,14 +452,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab8f4b2e17cdbc443a7084fe1cf2f7d3
-      internalID: -727042315
+      spriteID: 7083df2848fa9ba4997a83f70bc23840
+      internalID: -1722518286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_16
+      name: LanternSoul_Attack_16
       rect:
         serializedVersion: 2
         x: 2048
@@ -460,14 +473,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a2c87af202d6b34b893ba3aad894c65
-      internalID: -398777512
+      spriteID: d327b5a2cbf919c43ae26b3397b10168
+      internalID: 1619350947
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_17
+      name: LanternSoul_Attack_17
       rect:
         serializedVersion: 2
         x: 2176
@@ -481,14 +494,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 25d841b86e6d16a43bfc232840b76134
-      internalID: 1862369447
+      spriteID: 644a8b28885d5c746a6c7030848f5aff
+      internalID: -1564087424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_18
+      name: LanternSoul_Attack_18
       rect:
         serializedVersion: 2
         x: 2304
@@ -502,14 +515,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5c2d8ae61008d94ebb807e6d5f2191a
-      internalID: -467852065
+      spriteID: 39e06147939baee4ca405c45956a0c22
+      internalID: 1219319627
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_19
+      name: LanternSoul_Attack_19
       rect:
         serializedVersion: 2
         x: 2432
@@ -523,14 +536,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ac3b9a6c583698a43b62d34d193115fb
-      internalID: -1238772583
+      spriteID: 3d940e17131a64f479733ee2da145f31
+      internalID: 1595342888
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: COOL-Sheet_20
+      name: LanternSoul_Attack_20
       rect:
         serializedVersion: 2
         x: 2560
@@ -544,8 +557,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0524b06afb34e4c4dbea61c9424f72f0
-      internalID: 1547532898
+      spriteID: 88b68955a2807654b95602e3441b2153
+      internalID: 502573449
       vertices: []
       indices: 
       edges: []
@@ -561,27 +574,27 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      COOL-Sheet_0: -819952900
-      COOL-Sheet_1: 364113483
-      COOL-Sheet_10: 1637114295
-      COOL-Sheet_11: 477967002
-      COOL-Sheet_12: -1072704434
-      COOL-Sheet_13: 131313189
-      COOL-Sheet_14: 657424678
-      COOL-Sheet_15: -727042315
-      COOL-Sheet_16: -398777512
-      COOL-Sheet_17: 1862369447
-      COOL-Sheet_18: -467852065
-      COOL-Sheet_19: -1238772583
-      COOL-Sheet_2: 1590909288
-      COOL-Sheet_20: 1547532898
-      COOL-Sheet_3: 1015660802
-      COOL-Sheet_4: 1013006802
-      COOL-Sheet_5: -1794858395
-      COOL-Sheet_6: -1796321934
-      COOL-Sheet_7: -761787410
-      COOL-Sheet_8: -923481280
-      COOL-Sheet_9: -1154812625
+      LanternSoul_Attack_0: 360622391
+      LanternSoul_Attack_1: 1712595617
+      LanternSoul_Attack_10: -973214595
+      LanternSoul_Attack_11: 1513662734
+      LanternSoul_Attack_12: 687984911
+      LanternSoul_Attack_13: -1593172109
+      LanternSoul_Attack_14: -346857829
+      LanternSoul_Attack_15: -1722518286
+      LanternSoul_Attack_16: 1619350947
+      LanternSoul_Attack_17: -1564087424
+      LanternSoul_Attack_18: 1219319627
+      LanternSoul_Attack_19: 1595342888
+      LanternSoul_Attack_2: 658487857
+      LanternSoul_Attack_20: 502573449
+      LanternSoul_Attack_3: 1027041427
+      LanternSoul_Attack_4: -1622500972
+      LanternSoul_Attack_5: -651830400
+      LanternSoul_Attack_6: -401572322
+      LanternSoul_Attack_7: 1714995926
+      LanternSoul_Attack_8: 775701056
+      LanternSoul_Attack_9: 1678774541
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -965,7 +965,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 4.21875
+  orthographic size: 3.75
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -2861,7 +2861,7 @@ MonoBehaviour:
   detectionLayer:
     serializedVersion: 2
     m_Bits: 256
-  interactionSprite: {fileID: 1468786805, guid: e04465c5599824847a2d000671f288b5, type: 3}
+  interactionSprite: {fileID: 21300000, guid: a4c5da6e8ff1ebc4aa01820d9569880c, type: 3}
   spritePosition: {x: 0, y: 0.25, z: 0}
   spriteSortingOrder: 15
   spriteSize: {x: 0.05, y: 0.05}
