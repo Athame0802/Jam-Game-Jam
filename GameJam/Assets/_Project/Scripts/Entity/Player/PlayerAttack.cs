@@ -1,256 +1,325 @@
-﻿using System.Collections;
+﻿using System;
 using UnityEngine;
 
 /// <summary>
-/// PlayerAttack의 공격 실행 이벤트를 감지해
-/// 효과음, 무기 글로우, 파티클 효과를 재생합니다.
+/// 공격 범위 안의 적을 찾아 기본 공격 피해를 적용하고,
+/// 도깨비불 및 회피 성공 공격 배율을 반영합니다.
 /// </summary>
-[RequireComponent(typeof(AudioSource))]
-public sealed class PlayerAttackSFX : MonoBehaviour
+public sealed class PlayerAttack : MonoBehaviour
 {
-    [Header("Attack Component")]
-    [Tooltip("감지할 PlayerAttack입니다. 같은 오브젝트에 있으면 자동으로 찾습니다.")]
-    [SerializeField] private PlayerAttack playerAttack;
+    [Header("Attack")]
+    [SerializeField] private int damage = 10;
+    [SerializeField] private float damageMultiplier = 1f;
+    [SerializeField] private PlayerCurrent playerCurrent;
+    [SerializeField] private Transform attackPosition;
+    [SerializeField] private Vector2 attackSize = Vector2.one;
+    [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private Animator animator;
 
-    [Header("Attack SFX")]
-    [Tooltip("공격할 때 재생할 효과음입니다.")]
-    [SerializeField] private AudioClip attackClip;
+    [Tooltip("공격 후 다음 공격이 가능해질 때까지의 시간입니다.")]
+    [SerializeField, Min(0f)] private float attackCooldown = 1f;
 
-    [SerializeField, Range(0f, 1f)]
-    private float volume = 1f;
+    [Header("Dokkebi Fire")]
+    [SerializeField] private DokkebiFireVFX dokkebiFireVfx;
 
-    [Header("Audio Source")]
-    [Tooltip("효과음을 출력할 AudioSource입니다. 비워두면 자동으로 찾습니다.")]
-    [SerializeField] private AudioSource audioSource;
+    [Header("Timed Evade")]
+    [SerializeField] private PlayerMove playerMove;
+    [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField, Min(0f)] private float evadeCounterRange = 2f;
+    [SerializeField, Min(0f)] private float evadeCounterRangePadding = 0.35f;
+    [SerializeField, Min(0f)] private float successfulEvadeCooldown = 0.2f;
+    [SerializeField, Min(0f)] private float failedEvadeCooldown = 3f;
+    [SerializeField, Min(1f)] private float successfulEvadeAttackMultiplier = 1.5f;
+    [SerializeField, Min(0f)] private float successfulEvadeInvincibility = 1f;
 
-    [Header("Weapon Glow")]
-    [Tooltip("글로우 효과를 적용할 무기 Renderer입니다.")]
-    [SerializeField] private Renderer weaponRenderer;
+    private float nextAttackTime;
+    private float nextEvadeTime;
+    private float currentEvadeCooldownDuration;
+    private bool hasSuccessfulEvadeAttackBonus;
 
-    [Tooltip("머티리얼에서 사용하는 Emission 프로퍼티 이름입니다.")]
-    [SerializeField] private string emissionProperty = "_EmissionColor";
+    /// <summary>
+    /// 공격이 정상적으로 시작될 때 발생합니다.
+    /// 공격 쿨타임 또는 공중 상태로 취소되면 발생하지 않습니다.
+    /// </summary>
+    public event Action AttackPerformed;
 
-    [Tooltip("글로우 색상입니다.")]
-    [SerializeField, ColorUsage(true, true)]
-    private Color glowColor = new Color(1f, 0.2f, 0.05f, 1f);
+    /// <summary>
+    /// 도깨비불 배율까지 적용한 현재 기본 공격력입니다.
+    /// 회피 성공 보너스는 실제 공격 시 별도로 적용됩니다.
+    /// </summary>
+    public int CurrentDamage =>
+        Mathf.RoundToInt(damage * damageMultiplier);
 
-    [Tooltip("글로우 최대 밝기입니다.")]
-    [SerializeField, Min(0f)]
-    private float glowIntensity = 4f;
+    public float AttackCooldownDuration => attackCooldown;
 
-    [Header("Particle")]
-    [Tooltip("무기에서 재생할 파티클입니다.")]
-    [SerializeField] private ParticleSystem weaponParticle;
+    public float AttackCooldownRemaining =>
+        Mathf.Max(0f, nextAttackTime - Time.time);
 
-    [Header("Effect Timing")]
-    [SerializeField, Min(0f)]
-    private float fadeInDuration = 0.1f;
+    public float EvadeCooldownDuration =>
+        currentEvadeCooldownDuration;
 
-    [SerializeField, Min(0f)]
-    private float activeDuration = 0.5f;
+    public float EvadeCooldownRemaining =>
+        Mathf.Max(0f, nextEvadeTime - Time.time);
 
-    [SerializeField, Min(0f)]
-    private float fadeOutDuration = 0.3f;
+    public bool HasSuccessfulEvadeAttackBonus =>
+        hasSuccessfulEvadeAttackBonus;
 
-    private MaterialPropertyBlock propertyBlock;
-    private Coroutine effectCoroutine;
-    private int emissionPropertyId;
+    public bool IsDokkebiFireActive =>
+        playerCurrent != null &&
+        playerCurrent.IsSkillActive(Skill.DokkebiFire);
+
+    public Transform AttackEffectOrigin =>
+        attackPosition != null ? attackPosition : transform;
 
     private void Awake()
     {
-        if (playerAttack == null)
-            playerAttack = GetComponent<PlayerAttack>();
+        if (playerMove == null)
+            playerMove = GetComponent<PlayerMove>();
 
-        if (audioSource == null)
-            audioSource = GetComponent<AudioSource>();
+        if (playerHealth == null)
+            playerHealth = GetComponent<PlayerHealth>();
 
-        if (audioSource != null)
-        {
-            audioSource.playOnAwake = false;
-            audioSource.loop = false;
-        }
-
-        propertyBlock = new MaterialPropertyBlock();
-        emissionPropertyId = Shader.PropertyToID(emissionProperty);
-
-        SetGlow(0f);
-
-        if (weaponParticle != null)
-        {
-            weaponParticle.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmittingAndClear
-            );
-        }
+        if (dokkebiFireVfx == null)
+            dokkebiFireVfx = GetComponent<DokkebiFireVFX>();
     }
 
     private void OnEnable()
     {
-        if (playerAttack == null)
+        if (InputManager.Instance != null)
         {
-            Debug.LogWarning(
-                $"{name}: PlayerAttack이 연결되지 않았습니다.",
-                this
-            );
-
-            return;
+            InputManager.Instance.AttackPressed += Attack;
+            InputManager.Instance.EvadePressed += TryEvadeCounter;
         }
 
-        playerAttack.AttackPerformed += PlayAttackEffect;
+        if (playerCurrent != null)
+            playerCurrent.OnSkillActiveChanged += OnSkillChanged;
+
+        RefreshDamageMultiplier();
+        dokkebiFireVfx?.SetActive(IsDokkebiFireActive);
+    }
+
+    private void Start()
+    {
+        // InputManager가 PlayerAttack보다 늦게 생성되는 경우를 대비해
+        // 기존 구독을 제거한 뒤 다시 구독합니다.
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.AttackPressed -= Attack;
+            InputManager.Instance.AttackPressed += Attack;
+
+            InputManager.Instance.EvadePressed -= TryEvadeCounter;
+            InputManager.Instance.EvadePressed += TryEvadeCounter;
+        }
     }
 
     private void OnDisable()
     {
-        if (playerAttack != null)
-            playerAttack.AttackPerformed -= PlayAttackEffect;
-
-        StopEffectImmediately();
-    }
-
-    private void PlayAttackEffect()
-    {
-        PlaySound();
-
-        // 연속 발동하면 이전 연출을 중단하고 처음부터 다시 시작합니다.
-        if (effectCoroutine != null)
-            StopCoroutine(effectCoroutine);
-
-        effectCoroutine = StartCoroutine(PlayVisualEffect());
-    }
-
-    private void PlaySound()
-    {
-        if (attackClip == null)
+        if (InputManager.Instance != null)
         {
-            Debug.LogWarning(
-                $"{name}: Attack Clip이 지정되지 않았습니다.",
-                this
-            );
+            InputManager.Instance.AttackPressed -= Attack;
+            InputManager.Instance.EvadePressed -= TryEvadeCounter;
+        }
 
+        if (playerCurrent != null)
+            playerCurrent.OnSkillActiveChanged -= OnSkillChanged;
+
+        dokkebiFireVfx?.SetActive(false);
+    }
+
+    /// <summary>
+    /// 공격 범위 안의 IDamageable 대상들에게 피해를 적용합니다.
+    /// </summary>
+    public void Attack()
+    {
+        // 공격 쿨타임 중에는 공격과 효과음 모두 실행하지 않습니다.
+        if (Time.time < nextAttackTime)
             return;
-        }
 
-        if (audioSource == null)
-        {
-            Debug.LogWarning(
-                $"{name}: AudioSource가 없습니다.",
-                this
-            );
-
+        // 플레이어가 공중에 있다면 공격과 효과음을 실행하지 않습니다.
+        if (playerMove != null && !playerMove.IsPlayerGrounded)
             return;
-        }
 
-        audioSource.PlayOneShot(attackClip, volume);
-    }
+        nextAttackTime = Time.time + attackCooldown;
 
-    private IEnumerator PlayVisualEffect()
-    {
-        if (weaponParticle != null)
-        {
-            weaponParticle.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmittingAndClear
-            );
+        if (animator != null)
+            animator.SetTrigger("Attack");
 
-            weaponParticle.Play(true);
-        }
+        SoundManager.TryPlay(Sound.PlayerAttack);
 
-        // 글로우가 켜짐
-        yield return FadeGlow(
+        // 별도의 SFX 스크립트에 공격 실행을 알립니다.
+        AttackPerformed?.Invoke();
+
+        Vector2 center = attackPosition != null
+            ? attackPosition.position
+            : transform.position;
+
+        Collider2D[] hits = Physics2D.OverlapBoxAll(
+            center,
+            attackSize,
             0f,
-            glowIntensity,
-            fadeInDuration
+            enemyLayer
         );
 
-        // 일정 시간 유지
-        if (activeDuration > 0f)
-            yield return new WaitForSeconds(activeDuration);
+        bool usesEvadeBonus =
+            hasSuccessfulEvadeAttackBonus;
 
-        // 새 파티클 생성을 중단하고 기존 입자는 자연스럽게 사라지게 함
-        if (weaponParticle != null)
-        {
-            weaponParticle.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmitting
-            );
-        }
+        bool usesDokkebiFire =
+            IsDokkebiFireActive;
 
-        // 글로우가 사라짐
-        yield return FadeGlow(
-            glowIntensity,
-            0f,
-            fadeOutDuration
+        float evadeMultiplier = usesEvadeBonus
+            ? successfulEvadeAttackMultiplier
+            : 1f;
+
+        int finalDamage = Mathf.RoundToInt(
+            damage *
+            damageMultiplier *
+            evadeMultiplier
         );
 
-        effectCoroutine = null;
+        DamagePopupType popupType = GetDamagePopupType(
+            usesDokkebiFire,
+            usesEvadeBonus
+        );
+
+        // 회피 성공 공격 보너스는 다음 공격 한 번에만 적용됩니다.
+        hasSuccessfulEvadeAttackBonus = false;
+
+        foreach (Collider2D hit in hits)
+        {
+            if (!hit.TryGetComponent(out IDamageable target))
+                continue;
+
+            if (target is IDamageableWithPopup styledTarget)
+            {
+                styledTarget.TakeDamage(
+                    finalDamage,
+                    popupType
+                );
+            }
+            else
+            {
+                target.TakeDamage(finalDamage);
+            }
+        }
     }
 
-    private IEnumerator FadeGlow(
-        float startIntensity,
-        float endIntensity,
-        float duration)
+    private static DamagePopupType GetDamagePopupType(
+        bool usesDokkebiFire,
+        bool usesEvadeBonus
+    )
     {
-        if (duration <= 0f)
-        {
-            SetGlow(endIntensity);
-            yield break;
-        }
+        if (usesDokkebiFire && usesEvadeBonus)
+            return DamagePopupType.DokkebiFireAndEvade;
 
-        float elapsed = 0f;
+        if (usesDokkebiFire)
+            return DamagePopupType.DokkebiFire;
 
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
+        if (usesEvadeBonus)
+            return DamagePopupType.Evade;
 
-            float progress = Mathf.Clamp01(
-                elapsed / duration
-            );
-
-            float intensity = Mathf.Lerp(
-                startIntensity,
-                endIntensity,
-                progress
-            );
-
-            SetGlow(intensity);
-
-            yield return null;
-        }
-
-        SetGlow(endIntensity);
+        return DamagePopupType.Normal;
     }
 
-    private void SetGlow(float intensity)
+    private void TryEvadeCounter()
     {
-        if (weaponRenderer == null || propertyBlock == null)
+        if (Time.time < nextEvadeTime)
             return;
 
-        weaponRenderer.GetPropertyBlock(propertyBlock);
+        float effectiveEvadeRange =
+            evadeCounterRange + evadeCounterRangePadding;
 
-        propertyBlock.SetColor(
-            emissionPropertyId,
-            glowColor * intensity
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
+            transform.position,
+            effectiveEvadeRange,
+            enemyLayer
         );
 
-        weaponRenderer.SetPropertyBlock(propertyBlock);
+        EnemyAttackTelegraphTest closestEnemy = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Collider2D hit in hits)
+        {
+            EnemyAttackTelegraphTest enemy =
+                hit.GetComponentInParent<EnemyAttackTelegraphTest>();
+
+            if (enemy == null || !enemy.IsEvadeWindowOpen)
+                continue;
+
+            float distance = (
+                (Vector2)enemy.transform.position -
+                (Vector2)transform.position
+            ).sqrMagnitude;
+
+            if (distance >= closestDistance)
+                continue;
+
+            closestDistance = distance;
+            closestEnemy = enemy;
+        }
+
+        bool succeeded =
+            closestEnemy != null &&
+            closestEnemy.TryEvade();
+
+        if (succeeded)
+        {
+            hasSuccessfulEvadeAttackBonus = true;
+
+            if (playerHealth != null)
+            {
+                playerHealth.GrantInvincibility(
+                    successfulEvadeInvincibility
+                );
+            }
+        }
+
+        if (playerMove != null)
+            playerMove.Backstep();
+
+        SoundManager.TryPlay(Sound.PlayerEvade);
+
+        currentEvadeCooldownDuration = succeeded
+            ? successfulEvadeCooldown
+            : failedEvadeCooldown;
+
+        nextEvadeTime =
+            Time.time + currentEvadeCooldownDuration;
     }
 
-    private void StopEffectImmediately()
+    private void OnSkillChanged(Skill skill, bool active)
     {
-        if (effectCoroutine != null)
+        if (skill == Skill.DokkebiFire)
         {
-            StopCoroutine(effectCoroutine);
-            effectCoroutine = null;
+            RefreshDamageMultiplier();
+            dokkebiFireVfx?.SetActive(active);
         }
+    }
 
-        SetGlow(0f);
+    private void RefreshDamageMultiplier()
+    {
+        damageMultiplier =
+            playerCurrent != null &&
+            playerCurrent.IsSkillActive(Skill.DokkebiFire)
+                ? 1.2f
+                : 1f;
+    }
 
-        if (weaponParticle != null)
-        {
-            weaponParticle.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmittingAndClear
-            );
-        }
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 attackCenter = attackPosition != null
+            ? attackPosition.position
+            : transform.position;
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(
+            attackCenter,
+            attackSize
+        );
+
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(
+            transform.position,
+            evadeCounterRange + evadeCounterRangePadding
+        );
     }
 }
