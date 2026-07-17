@@ -12,11 +12,11 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Main/OpeningCutscene.unity
     guid: 483428c382cfb414993f3e11b4b0bfe1
   - enabled: 1
-    path: Assets/_Project/Scenes/Main/Tutorial.unity
-    guid: 328fba30ed8e9c346ace1e58c0ac3226
-  - enabled: 1
     path: Assets/_Project/Scenes/Main/StreetMarket.unity
     guid: 27a83cdc259809a4ab868cb8596c05f4
+  - enabled: 1
+    path: Assets/_Project/Scenes/Main/Tutorial.unity
+    guid: 328fba30ed8e9c346ace1e58c0ac3226
   - enabled: 1
     path: Assets/_Project/Scenes/Main/PondGarden.unity
     guid: 5565c7329c247804b8154ce6847d3fd7

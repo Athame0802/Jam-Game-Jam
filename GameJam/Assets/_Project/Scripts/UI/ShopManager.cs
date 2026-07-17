@@ -27,7 +27,13 @@ public sealed class ShopManager : MonoBehaviour
     }
 
     private void Start() => RefreshUI();
-    public void ToggleShop() => IsShopOpen = !IsShopOpen;
+    public void ToggleShop()
+    {
+        bool opening = !IsShopOpen;
+        IsShopOpen = opening;
+        if (opening)
+            SoundManager.TryPlay(Sound.ShopOpen);
+    }
 
     /// <summary>상점 열림 여부와 구매한 스킬 상태를 Canvas, 버튼, 판매 표시에 반영합니다.</summary>
     public void RefreshUI()
@@ -80,6 +86,7 @@ public sealed class ShopManager : MonoBehaviour
 
         playerCurrent.SoulPoints -= skillPrices[index];
         playerCurrent.SetSkillActive(skill, true);
+        SoundManager.TryPlay(Sound.Purchase);
         RefreshUI();
     }
 

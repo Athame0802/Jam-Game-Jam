@@ -68,6 +68,7 @@ public sealed class HeadbuttSkill : DashSkill
     {
         if (!isHeadbuttSkillActive || IsDashing || Time.time < nextHeadbuttTime) return;
         nextHeadbuttTime = Time.time + headbuttCooldown;
+        SoundManager.TryPlay(Sound.PlayerHeadbutt);
         StartCoroutine(HeadbuttRoutine());
     }
 

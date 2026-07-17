@@ -61,6 +61,7 @@ public class DashSkill : MonoBehaviour
     {
         if (!isDashSkillActive || IsDashing || Time.time < nextDashTime) return;
         nextDashTime = Time.time + dashCooldown;
+        SoundManager.TryPlay(Sound.PlayerDash, .85f);
         StartCoroutine(DashRoutine());
     }
 
