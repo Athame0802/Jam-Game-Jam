@@ -1160,7 +1160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   outerPalaceSceneIndex: 1
-  pondGardenSceneIndex: 2
+  pondGardenSceneIndex: 3
 --- !u!1 &1675586857
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,7 +12,9 @@ public class WarriorSoul : EnemyAttackTelegraphTest
     {
         isAttacking = true;
         IsEvadeWindowOpen = true;
-        animator.SetTrigger("PreAttack");
+        ResolveAttackReferences();
+        if (body == null) body = GetComponent<Rigidbody2D>();
+        animator?.SetTrigger("PreAttack");
 
         yield return new WaitForSeconds(preAttackDelay);
         animator?.SetTrigger("Attack");
@@ -23,7 +25,7 @@ public class WarriorSoul : EnemyAttackTelegraphTest
         // EnemyBase가 방향에 따라 루트 Scale X를 반전시키므로 이를 사용합니다.
         float direction = transform.localScale.x >= 0f ? 1f : -1f;
 
-        while (elapsedTime < dashDuration)
+        while (body != null && elapsedTime < dashDuration)
         {
             body.velocity = new Vector2(
                 direction * dashSpeed,

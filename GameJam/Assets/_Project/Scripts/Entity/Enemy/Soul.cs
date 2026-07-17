@@ -7,7 +7,8 @@ public class Soul : EnemyAttackTelegraphTest
     {
         isAttacking = true;
         IsEvadeWindowOpen = true;
-        animator.SetTrigger("PreAttack");
+        ResolveAttackReferences();
+        animator?.SetTrigger("PreAttack");
 
         yield return new WaitForSeconds(preAttackDelay);
         animator?.SetTrigger("Attack");

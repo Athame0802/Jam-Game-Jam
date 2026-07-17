@@ -25,8 +25,9 @@ public sealed class LanternEnemy : EnemyAttackTelegraphTest
     private Coroutine bulletLifetimeRoutine;
     private readonly Collider2D[] bulletHitResults = new Collider2D[4];
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         enemyBase = GetComponent<EnemyBase>();
         PrepareBullet();
     }

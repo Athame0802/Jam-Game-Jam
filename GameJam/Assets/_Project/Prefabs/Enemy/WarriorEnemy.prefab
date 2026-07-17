@@ -220,7 +220,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 256
-  animator: {fileID: 0}
+  animator: {fileID: 5098476689942021890}
   attackDetectPosition: {fileID: 7976337080354804397}
   attackDetectRange: {x: 4, y: 4}
   attackAutomatically: 1

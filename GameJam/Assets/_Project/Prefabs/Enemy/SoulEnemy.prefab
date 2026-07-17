@@ -241,7 +241,7 @@ Animator:
   m_GameObject: {fileID: 2305723511490422352}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 571c1b30978f7b849abf8c0f676411f8, type: 2}
+  m_Controller: {fileID: 9100000, guid: d8ec6c55f5c4eaa4798a95a3da87d20b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -298,10 +298,10 @@ MonoBehaviour:
   attackRange: {x: 1.5, y: 1.2}
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
-  animator: {fileID: 0}
-  attackDetectPosition: {fileID: 0}
-  attackDetectRange: {x: 1.5, y: 1.2}
+    m_Bits: 256
+  animator: {fileID: 7720986141804301412}
+  attackDetectPosition: {fileID: 8780163397479821021}
+  attackDetectRange: {x: 3, y: 2.5}
   attackAutomatically: 1
 --- !u!114 &2736565799518536303
 MonoBehaviour:
