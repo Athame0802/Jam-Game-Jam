@@ -23,12 +23,14 @@ public sealed class PlayerMove : MonoBehaviour
     private Rigidbody2D body;
     private float initialScaleX;
     private bool isBackstepping;
+    private int movementLockCount;
 
     public float Speed { get => speed; private set => speed = value; }
     public Vector3 MoveInput => InputManager.Instance != null ? InputManager.Instance.MoveInput : Vector3.zero;
     public int FacingDirection { get; private set; } = 1;
     public bool IsBackstepping => isBackstepping;
     public bool IsPlayerGrounded { get; private set; } = true;
+    public bool IsMovementLocked => movementLockCount > 0;
 
     private void Awake()
     {
@@ -73,11 +75,12 @@ public sealed class PlayerMove : MonoBehaviour
     /// <summary>물리 프레임마다 이동 속도를 적용하고 착지 시 추가 점프 횟수를 충전합니다.</summary>
     private void FixedUpdate()
     {
-        if (isBackstepping) return;
-
         Vector3 input = MoveInput;
-        body.velocity = new Vector2(input.x * Speed, body.velocity.y);
-        if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
+        if (!isBackstepping && !IsMovementLocked)
+        {
+            body.velocity = new Vector2(input.x * Speed, body.velocity.y);
+            if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
+        }
 
         if (IsGrounded())
         {
@@ -85,6 +88,12 @@ public sealed class PlayerMove : MonoBehaviour
             body.gravityScale = 1f;
         }
     }
+
+    /// <summary>대시 등의 외부 이동 스킬이 수평 속도를 제어하도록 일반 이동을 잠급니다.</summary>
+    public void LockMovement() => movementLockCount++;
+
+    /// <summary>외부 이동 스킬이 끝났을 때 일반 이동 잠금을 한 단계 해제합니다.</summary>
+    public void UnlockMovement() => movementLockCount = Mathf.Max(0, movementLockCount - 1);
 
     private void Update()
     {
@@ -109,7 +118,7 @@ public sealed class PlayerMove : MonoBehaviour
     /// <summary>바닥에서는 기본 점프를, 공중에서는 남은 추가 점프를 사용합니다.</summary>
     private void Jump()
     {
-        if (isBackstepping) return;
+        if (isBackstepping || IsMovementLocked) return;
 
         bool grounded = IsGrounded();
         if (!grounded && currentAdditionalJumpCount <= 0) return;

@@ -304,7 +304,7 @@ Transform:
   m_GameObject: {fileID: 91207311}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.238674, y: -2.7100098, z: -10}
+  m_LocalPosition: {x: -8.516452, y: -1.34673, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -669,6 +669,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
   m_PrefabInstance: {fileID: 7898177355384184836}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &496162188 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6310098848961491669, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+  m_PrefabInstance: {fileID: 7898177355384184836}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1156445942
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,6 +846,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1480453880}
   - component: {fileID: 1480453881}
+  - component: {fileID: 1480453882}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -877,6 +883,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outerPalaceSceneIndex: 1
   pondGardenSceneIndex: 2
+--- !u!114 &1480453882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480453879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6529da41230bbf438c57988bb8a0f97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
 --- !u!1 &1675586857
 GameObject:
   m_ObjectHideFlags: 0
@@ -1089,12 +1108,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4000710420044376610, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 2
+      value: 2.078125
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000710420044376610, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 2.15625
       objectReference: {fileID: 0}
     - target: {fileID: 6240709341913871026, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 23c9f46a38750c74aaa335ff757efe77, type: 3}
+      objectReference: {fileID: -1697303838, guid: b80aa954a0d3cef438e8abd1d2fbb9ef, type: 3}
     - target: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14.07
@@ -1134,6 +1157,22 @@ PrefabInstance:
     - target: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8261549552143159173, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 496162188}
+    - target: {fileID: 8326038925375676156, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+      propertyPath: speed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8326038925375676156, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 496162188}
+    - target: {fileID: 8326038925375676156, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+      propertyPath: dashDuration
+      value: 0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
