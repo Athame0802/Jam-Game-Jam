@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -28,10 +28,15 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     private bool isDead;
     private int moveDirection = 1;
     private Color originalColor;
+    private float initialScaleX;
+    private int facingDirection = 1;
 
     protected virtual void Awake()
     {
         Body = GetComponent<Rigidbody2D>();
+        // 적 루트의 원래 크기를 보존하면서 이동 방향에 따라 x축 부호만 변경합니다.
+        initialScaleX = Mathf.Abs(transform.localScale.x);
+        facingDirection = transform.localScale.x >= 0f ? 1 : -1;
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
         if (playerHealth != null) Player = playerHealth.transform;
@@ -42,11 +47,32 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     {
         if (isDead) return;
         FindPlayer();
-        float direction = Player != null ? Mathf.Sign(Player.position.x - transform.position.x) : moveDirection;
-        Body.velocity = new Vector2(direction * speed, Body.velocity.y);
 
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
-        if (Physics2D.OverlapBox(center, attackRange, 0f, playerLayer) != null) Attack();
+        bool playerInAttackRange = Physics2D.OverlapBox(center, attackRange, 0f, playerLayer) != null;
+
+        // 공격 준비 및 실행 중에는 수평 이동을 멈춰 플레이어를 지나치지 않게 합니다.
+        if (isAttacking || playerInAttackRange)
+        {
+            Body.velocity = new Vector2(0f, Body.velocity.y);
+            if (playerInAttackRange) Attack();
+            return;
+        }
+
+        float direction = Player != null ? Mathf.Sign(Player.position.x - transform.position.x) : moveDirection;
+        Body.velocity = new Vector2(direction * speed, Body.velocity.y);
+        if (Mathf.Abs(direction) > .01f) SetFacingDirection(direction > 0f ? 1 : -1);
+    }
+
+    /// <summary>적 루트와 모든 자식 오브젝트가 이동 방향을 바라보도록 좌우 반전합니다.</summary>
+    private void SetFacingDirection(int direction)
+    {
+        if (facingDirection == direction) return;
+
+        facingDirection = direction;
+        Vector3 scale = transform.localScale;
+        scale.x = initialScaleX * facingDirection;
+        transform.localScale = scale;
     }
 
     protected virtual void FindPlayer()
@@ -67,6 +93,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
     {
         if (isAttacking || isDead) return;
         StartCoroutine(AttackRoutine());
+        Debug.Log("적의 공격");
     }
 
     private IEnumerator AttackRoutine()
@@ -75,7 +102,14 @@ public abstract class EnemyBase : MonoBehaviour, IDamageable
         yield return new WaitForSeconds(attackCooldown);
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
         Collider2D hit = Physics2D.OverlapBox(center, attackRange, 0f, playerLayer);
-        if (hit != null && hit.TryGetComponent(out IDamageable target)) target.TakeDamage(damage);
+        if (hit != null && hit.TryGetComponent(out IDamageable target)) {
+            target.TakeDamage(damage);
+            Debug.Log("때림");
+        }
+        else
+        {
+            Debug.Log("못때림");
+        }
         isAttacking = false;
     }
 

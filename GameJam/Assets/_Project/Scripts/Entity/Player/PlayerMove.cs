@@ -14,12 +14,19 @@ public sealed class PlayerMove : MonoBehaviour
     [HideInInspector] public int additionalJumpCount;
     private int currentAdditionalJumpCount;
     private Rigidbody2D body;
+    private float initialScaleX;
 
     public float Speed { get => speed; private set => speed = value; }
     public Vector3 MoveInput => InputManager.Instance != null ? InputManager.Instance.MoveInput : Vector3.zero;
     public int FacingDirection { get; private set; } = 1;
 
-    private void Awake() => body = GetComponent<Rigidbody2D>();
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+        // 플레이어 루트의 원래 크기를 보존한 채 x축 부호만 방향에 따라 변경합니다.
+        initialScaleX = Mathf.Abs(transform.localScale.x);
+        FacingDirection = transform.localScale.x >= 0f ? 1 : -1;
+    }
 
     private void OnEnable()
     {
@@ -45,9 +52,23 @@ public sealed class PlayerMove : MonoBehaviour
     {
         Vector3 input = MoveInput;
         body.velocity = new Vector2(input.x * Speed, body.velocity.y);
-        if (Mathf.Abs(input.x) > .01f) FacingDirection = input.x > 0f ? 1 : -1;
+        if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
 
         if (IsGrounded()) currentAdditionalJumpCount = additionalJumpCount;
+    }
+
+    /// <summary>
+    /// 플레이어 루트의 x축 스케일을 반전시켜 플레이어와 모든 자식 오브젝트가
+    /// 이동 방향을 함께 바라보게 합니다.
+    /// </summary>
+    private void SetFacingDirection(int direction)
+    {
+        if (FacingDirection == direction) return;
+
+        FacingDirection = direction;
+        Vector3 scale = transform.localScale;
+        scale.x = initialScaleX * FacingDirection;
+        transform.localScale = scale;
     }
 
     /// <summary>바닥에서는 기본 점프를, 공중에서는 남은 추가 점프를 사용합니다.</summary>
