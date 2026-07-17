@@ -22,6 +22,8 @@ public class DashSkill : MonoBehaviour
 
     /// <summary>PlayerCurrent에서 Dash 스킬이 현재 활성화되어 있는지 나타냅니다.</summary>
     public bool IsDashSkillActive => isDashSkillActive;
+    public float DashCooldownDuration => dashCooldown;
+    public float DashCooldownRemaining => Mathf.Max(0f, nextDashTime - Time.time);
 
     /// <summary>현재 대시가 진행 중인지 나타냅니다. 파생 스킬에서 중복 실행 방지에 사용합니다.</summary>
     protected bool IsDashing { get; private set; }
