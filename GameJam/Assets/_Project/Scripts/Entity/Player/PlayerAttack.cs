@@ -9,7 +9,16 @@ public sealed class PlayerAttack : MonoBehaviour
     [SerializeField] private Transform attackPosition;
     [SerializeField] private Vector2 attackSize = Vector2.one;
     [SerializeField] private LayerMask enemyLayer;
+    [SerializeField, Min(0f)] private float evadeCounterRange = 2f;
+
+    [Header("Timed Evade")]
     [SerializeField] private PlayerMove playerMove;
+    [SerializeField, Min(0f)] private float successfulEvadeCooldown = .2f;
+    [SerializeField, Min(0f)] private float failedEvadeCooldown = 3f;
+    [SerializeField, Min(1f)] private float successfulEvadeAttackMultiplier = 1.5f;
+
+    private float nextEvadeTime;
+    private bool hasSuccessfulEvadeAttackBonus;
     [SerializeField] private Animator animator;
     [Tooltip("공격 후 다음 공격이 가능해질 때까지의 시간입니다.")]
     [SerializeField, Min(0f)] private float attackCooldown = 1f;
@@ -18,10 +27,18 @@ public sealed class PlayerAttack : MonoBehaviour
 
     /// <summary>도깨비불 스킬 배율까지 적용된 현재 최종 공격력입니다.</summary>
     public int CurrentDamage => Mathf.RoundToInt(damage * damageMultiplier);
+    public float EvadeCooldownRemaining => Mathf.Max(0f, nextEvadeTime - Time.time);
+    public bool HasSuccessfulEvadeAttackBonus => hasSuccessfulEvadeAttackBonus;
+
+    private void Awake()
+    {
+        if (playerMove == null) playerMove = GetComponent<PlayerMove>();
+    }
 
     private void OnEnable()
     {
         if (InputManager.Instance != null) InputManager.Instance.AttackPressed += Attack;
+        if (InputManager.Instance != null) InputManager.Instance.EvadePressed += TryEvadeCounter;
         if (playerCurrent != null) playerCurrent.OnSkillActiveChanged += OnSkillChanged;
         RefreshDamageMultiplier();
     }
@@ -30,11 +47,14 @@ public sealed class PlayerAttack : MonoBehaviour
     {
         if (InputManager.Instance != null) InputManager.Instance.AttackPressed -= Attack;
         if (InputManager.Instance != null) InputManager.Instance.AttackPressed += Attack;
+        if (InputManager.Instance != null) InputManager.Instance.EvadePressed -= TryEvadeCounter;
+        if (InputManager.Instance != null) InputManager.Instance.EvadePressed += TryEvadeCounter;
     }
 
     private void OnDisable()
     {
         if (InputManager.Instance != null) InputManager.Instance.AttackPressed -= Attack;
+        if (InputManager.Instance != null) InputManager.Instance.EvadePressed -= TryEvadeCounter;
         if (playerCurrent != null) playerCurrent.OnSkillActiveChanged -= OnSkillChanged;
     }
 
@@ -49,9 +69,39 @@ public sealed class PlayerAttack : MonoBehaviour
 
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, attackSize, 0f, enemyLayer);
-        int finalDamage = CurrentDamage;
+        float evadeMultiplier = hasSuccessfulEvadeAttackBonus ? successfulEvadeAttackMultiplier : 1f;
+        int finalDamage = Mathf.RoundToInt(damage * damageMultiplier * evadeMultiplier);
+        hasSuccessfulEvadeAttackBonus = false;
+
         foreach (Collider2D hit in hits)
             if (hit.TryGetComponent(out IDamageable target)) target.TakeDamage(finalDamage);
+    }
+
+    private void TryEvadeCounter()
+    {
+        if (Time.time < nextEvadeTime) return;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, evadeCounterRange, enemyLayer);
+        EnemyAttackTelegraphTest closestEnemy = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Collider2D hit in hits)
+        {
+            EnemyAttackTelegraphTest enemy = hit.GetComponentInParent<EnemyAttackTelegraphTest>();
+            if (enemy == null || !enemy.IsEvadeWindowOpen) continue;
+
+            float distance = ((Vector2)enemy.transform.position - (Vector2)transform.position).sqrMagnitude;
+            if (distance >= closestDistance) continue;
+
+            closestDistance = distance;
+            closestEnemy = enemy;
+        }
+
+        bool succeeded = closestEnemy != null && closestEnemy.TryEvade();
+        if (succeeded) hasSuccessfulEvadeAttackBonus = true;
+
+        if (playerMove != null) playerMove.Backstep();
+        nextEvadeTime = Time.time + (succeeded ? successfulEvadeCooldown : failedEvadeCooldown);
     }
 
     private void OnSkillChanged(Skill skill, bool active)
@@ -68,5 +118,7 @@ public sealed class PlayerAttack : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(attackPosition != null ? attackPosition.position : transform.position, attackSize);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, evadeCounterRange);
     }
 }

@@ -14,14 +14,20 @@ public sealed class PlayerMove : MonoBehaviour
     [Tooltip("점프 키를 놓았을 때 공중에서 적용할 Rigidbody2D 중력 배율입니다.")]
     [SerializeField, Min(1f)] private float jumpReleasedGravityScale = 3f;
 
+    [Header("Backstep")]
+    [SerializeField, Min(0f)] private float backstepSpeed = 9f;
+    [SerializeField, Min(0f)] private float backstepDuration = .18f;
+
     [HideInInspector] public int additionalJumpCount;
     private int currentAdditionalJumpCount;
     private Rigidbody2D body;
     private float initialScaleX;
+    private bool isBackstepping;
 
     public float Speed { get => speed; private set => speed = value; }
     public Vector3 MoveInput => InputManager.Instance != null ? InputManager.Instance.MoveInput : Vector3.zero;
     public int FacingDirection { get; private set; } = 1;
+    public bool IsBackstepping => isBackstepping;
     public bool IsPlayerGrounded { get; private set; } = true;
 
     private void Awake()
@@ -67,6 +73,8 @@ public sealed class PlayerMove : MonoBehaviour
     /// <summary>물리 프레임마다 이동 속도를 적용하고 착지 시 추가 점프 횟수를 충전합니다.</summary>
     private void FixedUpdate()
     {
+        if (isBackstepping) return;
+
         Vector3 input = MoveInput;
         body.velocity = new Vector2(input.x * Speed, body.velocity.y);
         if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
@@ -101,11 +109,34 @@ public sealed class PlayerMove : MonoBehaviour
     /// <summary>바닥에서는 기본 점프를, 공중에서는 남은 추가 점프를 사용합니다.</summary>
     private void Jump()
     {
+        if (isBackstepping) return;
+
         bool grounded = IsGrounded();
         if (!grounded && currentAdditionalJumpCount <= 0) return;
         if (!grounded) currentAdditionalJumpCount--;
         body.gravityScale = 1f;
         body.velocity = new Vector2(body.velocity.x, jumpPower);
+    }
+
+    public void Backstep()
+    {
+        if (!isBackstepping) StartCoroutine(BackstepRoutine());
+    }
+
+    private System.Collections.IEnumerator BackstepRoutine()
+    {
+        isBackstepping = true;
+        float direction = -FacingDirection;
+        float endTime = Time.time + backstepDuration;
+
+        while (Time.time < endTime)
+        {
+            body.velocity = new Vector2(direction * backstepSpeed, body.velocity.y);
+            yield return new WaitForFixedUpdate();
+        }
+
+        body.velocity = new Vector2(0f, body.velocity.y);
+        isBackstepping = false;
     }
 
     /// <summary>점프 키를 놓았을 때 공중이라면 중력을 높여 더 빠르게 낙하하게 합니다.</summary>
