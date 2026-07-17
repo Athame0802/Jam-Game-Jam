@@ -1,4 +1,5 @@
-/// <summary>스킬 활성화 배열과 상점 가격 배열의 인덱스로 사용하는 스킬 목록입니다.</summary>
+﻿/// <summary>스킬 활성화 배열과 상점 가격 배열의 인덱스로 사용하는 스킬 목록입니다.</summary>
+[System.Serializable]
 public enum Skill
 {
     DokkebiJump = 0, // 공중 추가 점프

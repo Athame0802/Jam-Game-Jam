@@ -11,6 +11,8 @@ public sealed class InputManager : MonoBehaviour
     public event Action JumpReleased;
     public event Action AttackPressed;
     public event Action EvadePressed;
+    public event Action DashPressed;
+    public event Action HeadbuttPressed;
 
     private void Awake()
     {
@@ -33,5 +35,8 @@ public sealed class InputManager : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.Space)) JumpReleased?.Invoke();
         if (Input.GetKeyDown(KeyCode.Mouse0)) AttackPressed?.Invoke();
         if (Input.GetKeyDown(KeyCode.F)) EvadePressed?.Invoke();
+        if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
+            DashPressed?.Invoke();
+        if (Input.GetKeyDown(KeyCode.R)) HeadbuttPressed?.Invoke();
     }
 }
