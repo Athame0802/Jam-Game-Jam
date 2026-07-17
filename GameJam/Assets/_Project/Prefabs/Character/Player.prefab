@@ -215,7 +215,11 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  evadeCounterRange: 2
   playerMove: {fileID: 6948375514144757780}
+  successfulEvadeCooldown: 0.2
+  failedEvadeCooldown: 3
+  successfulEvadeAttackMultiplier: 1.5
   animator: {fileID: 6310098848961491669}
   attackCooldown: 0.5
 --- !u!114 &622119626355720558
@@ -256,6 +260,8 @@ MonoBehaviour:
   playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
   animator: {fileID: 6310098848961491669}
   jumpReleasedGravityScale: 2.25
+  backstepSpeed: 9
+  backstepDuration: 0.18
   additionalJumpCount: 0
 --- !u!95 &6310098848961491669
 Animator:
