@@ -25,6 +25,8 @@ public sealed class HeadbuttSkill : DashSkill
 
     /// <summary>PlayerCurrent에서 HeadButt 스킬이 현재 활성화되어 있는지 나타냅니다.</summary>
     public bool IsHeadbuttSkillActive => isHeadbuttSkillActive;
+    public float HeadbuttCooldownDuration => headbuttCooldown;
+    public float HeadbuttCooldownRemaining => Mathf.Max(0f, nextHeadbuttTime - Time.time);
 
     protected override void OnEnable()
     {

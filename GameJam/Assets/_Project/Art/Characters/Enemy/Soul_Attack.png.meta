@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -106,11 +106,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: monster_lineup_transparent1-Sheet_0
+      name: Soul_Attack_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0fe4dc4b92dc78a46a99733736d70535
-      internalID: -311587612
+      spriteID: 6225e6a9d3358254e84b19696a2155dd
+      internalID: 1056382531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: monster_lineup_transparent1-Sheet_1
+      name: Soul_Attack_1
       rect:
         serializedVersion: 2
         x: 128
@@ -145,14 +158,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05deca032140cc44695fbf0bed858ddc
-      internalID: -608755006
+      spriteID: 502af36ce61b5274a876cb84603794f2
+      internalID: -1230466477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: monster_lineup_transparent1-Sheet_2
+      name: Soul_Attack_2
       rect:
         serializedVersion: 2
         x: 256
@@ -166,14 +179,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 97fdf5f805f0e194faca735839e3279e
-      internalID: -1521394859
+      spriteID: 31a4fd1d9b7d3a04f8dc49628fdcdbb7
+      internalID: -986371619
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: monster_lineup_transparent1-Sheet_3
+      name: Soul_Attack_3
       rect:
         serializedVersion: 2
         x: 384
@@ -187,14 +200,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d321d6dc82472f43b7d7b476536da4a
-      internalID: -113602679
+      spriteID: bc481640d76991c4292875e1295ae403
+      internalID: -1869519830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: monster_lineup_transparent1-Sheet_4
+      name: Soul_Attack_4
       rect:
         serializedVersion: 2
         x: 512
@@ -208,14 +221,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85c1f4a6219858045a0f096a8f885f28
-      internalID: 1346196835
+      spriteID: fb0720aebb8a02842875ac722a675884
+      internalID: -1974238272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: monster_lineup_transparent1-Sheet_5
+      name: Soul_Attack_5
       rect:
         serializedVersion: 2
         x: 640
@@ -229,8 +242,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcc37ad8399620444b1b968d1c4864d5
-      internalID: 1543524111
+      spriteID: 86bfb49d70a8112479f027be6778c0b2
+      internalID: -566308494
       vertices: []
       indices: 
       edges: []
@@ -246,12 +259,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      monster_lineup_transparent1-Sheet_0: -311587612
-      monster_lineup_transparent1-Sheet_1: -608755006
-      monster_lineup_transparent1-Sheet_2: -1521394859
-      monster_lineup_transparent1-Sheet_3: -113602679
-      monster_lineup_transparent1-Sheet_4: 1346196835
-      monster_lineup_transparent1-Sheet_5: 1543524111
+      Soul_Attack_0: 1056382531
+      Soul_Attack_1: -1230466477
+      Soul_Attack_2: -986371619
+      Soul_Attack_3: -1869519830
+      Soul_Attack_4: -1974238272
+      Soul_Attack_5: -566308494
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
