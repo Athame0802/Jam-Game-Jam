@@ -14,11 +14,59 @@ public sealed class HeadbuttSkill : DashSkill
     [SerializeField] private Vector2 attackSize = Vector2.one;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private LayerMask weakBlockLayer;
+    [Tooltip("박치기 사용 후 다시 사용할 수 있을 때까지의 시간입니다.")]
+    [SerializeField, Min(0f)] private float headbuttCooldown = 2f;
+
+    private bool isHeadbuttSkillActive;
+    private float nextHeadbuttTime;
+
+    /// <summary>HeadbuttSkill 컴포넌트는 Shift가 아닌 R키 입력만 사용합니다.</summary>
+    protected override bool ListenForDashInput => false;
+
+    /// <summary>PlayerCurrent에서 HeadButt 스킬이 현재 활성화되어 있는지 나타냅니다.</summary>
+    public bool IsHeadbuttSkillActive => isHeadbuttSkillActive;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (InputManager.Instance != null)
+            InputManager.Instance.HeadbuttPressed += Headbutt;
+        RefreshHeadbuttSkillState();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        if (InputManager.Instance == null) return;
+        InputManager.Instance.HeadbuttPressed -= Headbutt;
+        InputManager.Instance.HeadbuttPressed += Headbutt;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        if (InputManager.Instance != null)
+            InputManager.Instance.HeadbuttPressed -= Headbutt;
+    }
+
+    protected override void OnSkillActiveChanged(Skill skill, bool active)
+    {
+        base.OnSkillActiveChanged(skill, active);
+        if (skill == Skill.HeadButt) isHeadbuttSkillActive = active;
+    }
+
+    private void RefreshHeadbuttSkillState()
+    {
+        isHeadbuttSkillActive = playerCurrent != null
+            && playerCurrent.IsSkillActive(Skill.HeadButt);
+    }
 
     /// <summary>중복 실행을 막고 대시 후 박치기 충돌 판정을 시작합니다.</summary>
     public void Headbutt()
     {
-        if (!IsDashing) StartCoroutine(HeadbuttRoutine());
+        if (!isHeadbuttSkillActive || IsDashing || Time.time < nextHeadbuttTime) return;
+        nextHeadbuttTime = Time.time + headbuttCooldown;
+        StartCoroutine(HeadbuttRoutine());
     }
 
     /// <summary>대시가 진행되는 동안 매 물리 프레임 적 피해와 약한 벽 파괴를 처리합니다.</summary>

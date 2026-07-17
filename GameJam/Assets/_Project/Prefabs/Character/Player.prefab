@@ -47,6 +47,8 @@ GameObject:
   - component: {fileID: 622119626355720558}
   - component: {fileID: 6948375514144757780}
   - component: {fileID: 6310098848961491669}
+  - component: {fileID: 8261549552143159173}
+  - component: {fileID: 8326038925375676156}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -69,6 +71,7 @@ Transform:
   m_Children:
   - {fileID: 7585124742390637796}
   - {fileID: 680041060122277680}
+  - {fileID: 1481758073148951362}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6240709341913871026
@@ -216,10 +219,13 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   evadeCounterRange: 2
+  evadeCounterRangePadding: 0.35
   playerMove: {fileID: 6948375514144757780}
+  playerHealth: {fileID: 0}
   successfulEvadeCooldown: 0.2
   failedEvadeCooldown: 3
   successfulEvadeAttackMultiplier: 1.5
+  successfulEvadeInvincibility: 1
   animator: {fileID: 6310098848961491669}
   attackCooldown: 0.5
 --- !u!114 &622119626355720558
@@ -284,6 +290,81 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8261549552143159173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155868734054578807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77496ab8aff0fc44aa3af66eae03fa1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 8
+  dashDuration: 0.25
+  dashCooldown: 1
+  playerMove: {fileID: 6948375514144757780}
+  playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
+--- !u!114 &8326038925375676156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155868734054578807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890d98129e9f8f346aad02622f91fe1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 8
+  dashDuration: 0.25
+  dashCooldown: 5
+  playerMove: {fileID: 6948375514144757780}
+  playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
+  playerAttack: {fileID: 3637598594261063473}
+  attackPosition: {fileID: 1481758073148951362}
+  attackSize: {x: 1, y: 3}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  weakBlockLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  headbuttCooldown: 8
+--- !u!1 &4207139702344246991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1481758073148951362}
+  m_Layer: 8
+  m_Name: HeadbuttPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1481758073148951362
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4207139702344246991}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: -0.3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7410610330353610571}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4759740711550409085
 GameObject:
   m_ObjectHideFlags: 0
