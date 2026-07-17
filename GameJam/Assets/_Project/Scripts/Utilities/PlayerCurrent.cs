@@ -1,12 +1,14 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerCurrent", menuName = "Game/Player Current")]
 /// <summary>플레이어의 영혼 포인트와 구매한 스킬 상태를 씬과 별개로 보관하는 데이터 에셋입니다.</summary>
 public sealed class PlayerCurrent : ScriptableObject
 {
-    [SerializeField, Min(0)] private int soulPoints;
+    [SerializeField, Min(0)] private int _soulPoints;
+    private int soulPoints { get { return _soulPoints; } set { if (value < 0) soulPoints = 0; if (value > 99999) soulPoints = 99999; OnSoulPointChanged?.Invoke(); } }
     [SerializeField] private bool[] activeSkills = new bool[Enum.GetValues(typeof(Skill)).Length];
+    public event Action OnSoulPointChanged;
 
     public int SoulPoints
     {
