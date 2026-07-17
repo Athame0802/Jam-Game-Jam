@@ -279,7 +279,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 1.28125
+  orthographic size: 4.21875
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -304,7 +304,7 @@ Transform:
   m_GameObject: {fileID: 91207311}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.52995, y: -1.34675, z: -10}
+  m_LocalPosition: {x: -8.516452, y: -1.34673, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -404,6 +404,7 @@ GameObject:
   - component: {fileID: 203714540}
   - component: {fileID: 203714539}
   - component: {fileID: 203714538}
+  - component: {fileID: 203714541}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -482,6 +483,18 @@ Transform:
   - {fileID: 1946647341}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &203714541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203714537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a8a05de0ac134f4f9d01bef6b9da077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &352653576
 GameObject:
   m_ObjectHideFlags: 0
@@ -756,7 +769,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!212 &496162183
 SpriteRenderer:
   m_ObjectHideFlags: 0
