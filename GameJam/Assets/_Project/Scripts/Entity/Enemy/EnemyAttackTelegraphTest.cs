@@ -70,7 +70,7 @@ public abstract class EnemyAttackTelegraphTest : MonoBehaviour
         return true;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         IsEvadeWindowOpen = false;
         isAttacking = false;
