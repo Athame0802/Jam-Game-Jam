@@ -15,6 +15,12 @@ public sealed class InputManager : MonoBehaviour
     public event Action DashPressed;
     public event Action HeadbuttPressed;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -30,6 +36,12 @@ public sealed class InputManager : MonoBehaviour
     private void OnDisable()
     {
         MoveInput = Vector3.zero;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     /// <summary>

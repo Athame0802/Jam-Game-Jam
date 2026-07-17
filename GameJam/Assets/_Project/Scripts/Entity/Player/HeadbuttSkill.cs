@@ -76,7 +76,7 @@ public sealed class HeadbuttSkill : DashSkill
     private IEnumerator HeadbuttRoutine()
     {
         HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
-        HashSet<WeakBlock> brokenBlocks = new HashSet<WeakBlock>();
+        HashSet<IBreakable> brokenBlocks = new HashSet<IBreakable>();
         IEnumerator dashRoutine = DashRoutine();
 
         while (dashRoutine.MoveNext())
@@ -91,7 +91,7 @@ public sealed class HeadbuttSkill : DashSkill
 
     private void CheckHeadbuttHits(
         HashSet<IDamageable> damagedTargets,
-        HashSet<WeakBlock> brokenBlocks)
+        HashSet<IBreakable> brokenBlocks)
     {
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
         DamageEnemies(center, damagedTargets);
@@ -111,7 +111,8 @@ public sealed class HeadbuttSkill : DashSkill
 
         foreach (Collider2D hit in hits)
         {
-            if (hit.TryGetComponent(out IDamageable target) && damagedTargets.Add(target))
+            IDamageable target = hit.GetComponentInParent<IDamageable>();
+            if (target != null && damagedTargets.Add(target))
             {
                 DamagePopupType popupType = playerAttack.IsDokkebiFireActive
                     ? DamagePopupType.DokkebiFire
@@ -125,14 +126,15 @@ public sealed class HeadbuttSkill : DashSkill
         }
     }
 
-    private void BreakWeakBlocks(Vector2 center, HashSet<WeakBlock> brokenBlocks)
+    private void BreakWeakBlocks(Vector2 center, HashSet<IBreakable> brokenBlocks)
     {
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, attackSize, 0f, weakBlockLayer);
 
         foreach (Collider2D hit in hits)
         {
-            if (hit.TryGetComponent(out WeakBlock weakBlock) && brokenBlocks.Add(weakBlock))
-                weakBlock.Break();
+            IBreakable breakable = hit.GetComponentInParent<IBreakable>();
+            if (breakable != null && brokenBlocks.Add(breakable))
+                breakable.Break();
         }
     }
 

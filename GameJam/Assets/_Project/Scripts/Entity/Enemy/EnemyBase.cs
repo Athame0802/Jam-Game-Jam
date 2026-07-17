@@ -56,7 +56,7 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     /// <summary>플레이어를 추적하거나 순찰하며 공격 범위에 들어오면 공격을 요청합니다.</summary>
     protected virtual void FixedUpdate()
     {
-        if (attackTelegraph.isAttacking) return;
+        if (attackTelegraph != null && attackTelegraph.isAttacking) return;
 
         if (isDead) return;
         FindPlayer();
@@ -198,6 +198,8 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     {
         if (isDead) return;
         isDead = true;
+
+        ResolvePlayerReferences();
         if (playerCurrent != null)
         {
             playerCurrent.SoulPoints += soulPointReward;
@@ -205,6 +207,27 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
                 playerHealth.Heal(Mathf.CeilToInt(playerHealth.MaxHealth * .05f));
         }
         Destroy(gameObject);
+    }
+
+    /// <summary>
+    /// 씬마다 플레이어 인스턴스가 달라 Inspector 참조가 비어 있거나 이전 씬 객체를 가리키는 경우,
+    /// 현재 씬의 플레이어 데이터와 체력을 다시 찾습니다.
+    /// </summary>
+    private void ResolvePlayerReferences()
+    {
+        if (playerHealth == null)
+            playerHealth = Player != null
+                ? Player.GetComponent<PlayerHealth>()
+                : FindObjectOfType<PlayerHealth>();
+
+        if (playerCurrent != null) return;
+
+        PlayerAttack playerAttack = FindObjectOfType<PlayerAttack>();
+        if (playerAttack != null)
+            playerCurrent = playerAttack.CurrentData;
+
+        if (playerCurrent == null)
+            Debug.LogWarning($"{name}: PlayerCurrent를 찾지 못해 혼 보상을 지급할 수 없습니다.", this);
     }
 
     protected virtual void OnCollisionEnter2D(Collision2D collision)

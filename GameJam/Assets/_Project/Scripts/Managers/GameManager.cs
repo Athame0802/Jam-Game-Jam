@@ -8,6 +8,13 @@ public sealed class GameManager : MonoBehaviour
 
     [SerializeField, Min(0)] private int outerPalaceSceneIndex = 2;
     [SerializeField, Min(0)] private int pondGardenSceneIndex = 4;
+    private bool isLoadingScene;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+    }
 
     private void Awake()
     {
@@ -19,12 +26,26 @@ public sealed class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        Instance = null;
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        isLoadingScene = false;
     }
 
     /// <summary>플레이어를 외궁 씬으로 이동시킵니다.</summary>
-    public void GoToLobby() => SceneManager.LoadScene(outerPalaceSceneIndex);
+    public void GoToLobby() => LoadScene(outerPalaceSceneIndex);
     /// <summary>게임의 첫 스테이지인 연못 정원으로 이동시킵니다.</summary>
-    public void StartGame() => SceneManager.LoadScene(pondGardenSceneIndex);
+    public void StartGame() => LoadScene(pondGardenSceneIndex);
 
     /// <summary>현재 Build Index 바로 다음에 배치된 씬을 불러옵니다.</summary>
     public void LoadNextStage()
@@ -56,6 +77,21 @@ public sealed class GameManager : MonoBehaviour
 
         string nextScenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
         Debug.Log($"스테이지 이동: {activeScene.name} ({currentIndex}) -> {nextScenePath} ({nextIndex})");
-        SceneManager.LoadScene(nextIndex);
+        LoadScene(nextIndex);
+    }
+
+    private void LoadScene(int buildIndex)
+    {
+        if (isLoadingScene) return;
+
+        int sceneCount = SceneManager.sceneCountInBuildSettings;
+        if (buildIndex < 0 || buildIndex >= sceneCount)
+        {
+            Debug.LogError($"씬 Build Index {buildIndex}가 유효하지 않습니다. 등록된 씬 수: {sceneCount}", this);
+            return;
+        }
+
+        isLoadingScene = true;
+        SceneManager.LoadScene(buildIndex);
     }
 }
