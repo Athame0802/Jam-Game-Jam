@@ -9,15 +9,10 @@ using UnityEngine;
 public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
 {
     [SerializeField] protected int health = 30;
-    [SerializeField] protected int damage = 10;
     [SerializeField] protected int soulPointReward = 10;
     [SerializeField] protected float speed = 2f;
-    [SerializeField] protected float attackCooldown = 1f;
-    [SerializeField] protected Transform attackPosition;
-    [SerializeField] protected Vector2 attackRange = Vector2.one;
     [SerializeField] protected PlayerCurrent playerCurrent;
     [SerializeField] protected PlayerHealth playerHealth;
-    [SerializeField] protected LayerMask playerLayer;
     [SerializeField] protected float detectionDistance = 6f;
     [SerializeField] protected LayerMask detectionMask;
     [SerializeField, Range(2, 16)] protected int detectionRayCount = 7;
@@ -61,19 +56,10 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     /// <summary>플레이어를 추적하거나 순찰하며 공격 범위에 들어오면 공격을 요청합니다.</summary>
     protected virtual void FixedUpdate()
     {
+        if (attackTelegraph.isAttacking) return;
+
         if (isDead) return;
         FindPlayer();
-
-        Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
-        bool playerInAttackRange = Physics2D.OverlapBox(center, attackRange, 0f, playerLayer) != null;
-
-        // 공격 준비 및 실행 중에는 수평 이동을 멈춰 플레이어를 지나치지 않게 합니다.
-        if (isAttacking || playerInAttackRange)
-        {
-            Body.velocity = new Vector2(0f, Body.velocity.y);
-            if (playerInAttackRange) Attack();
-            return;
-        }
 
         float direction;
         if (Player != null)
@@ -185,39 +171,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
         return hit.collider.GetComponentInParent<PlayerHealth>();
     }
 
-    /// <summary>중복 공격을 막고 공격 대기 시간이 포함된 코루틴을 시작합니다.</summary>
-    public virtual void Attack()
-    {
-        if (isDead) return;
-
-        if (attackTelegraph != null && attackTelegraph.isActiveAndEnabled)
-        {
-            attackTelegraph.Attack();
-            return;
-        }
-
-        if (isAttacking) return;
-        StartCoroutine(AttackRoutine());
-        Debug.Log("적의 공격");
-    }
-
-    private IEnumerator AttackRoutine()
-    {
-        isAttacking = true;
-        yield return new WaitForSeconds(attackCooldown);
-        Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
-        Collider2D hit = Physics2D.OverlapBox(center, attackRange, 0f, playerLayer);
-        if (hit != null && hit.TryGetComponent(out IDamageable target)) {
-            target.TakeDamage(damage);
-            Debug.Log("때림");
-        }
-        else
-        {
-            Debug.Log("못때림");
-        }
-        isAttacking = false;
-    }
-
     /// <summary>체력을 감소시키고 짧게 붉게 표시하며 체력이 없으면 Die를 호출합니다.</summary>
     public virtual void TakeDamage(int amount)
     {
@@ -268,12 +221,6 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
 
     protected virtual void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(attackPosition != null ? attackPosition.position : transform.position, attackRange);
-        Gizmos.color = Color.yellow;
-        DrawDetectionArc(Vector2.right);
-        DrawDetectionArc(Vector2.left);
-
         Vector3 groundOrigin = GetGroundCheckOrigin();
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(groundOrigin, groundOrigin + Vector3.down * groundCheckDownDistance);
