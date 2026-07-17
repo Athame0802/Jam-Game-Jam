@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprite-1001-ezgif.com-gif-to-sprite-converter_0
+      name: Player_Idle_1
       rect:
         serializedVersion: 2
         x: 0
@@ -118,7 +118,7 @@ TextureImporter:
         width: 64
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -131,7 +131,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite-1001-ezgif.com-gif-to-sprite-converter_1
+      name: Player_Idle_2
       rect:
         serializedVersion: 2
         x: 64
@@ -139,7 +139,7 @@ TextureImporter:
         width: 64
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -152,7 +152,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite-1001-ezgif.com-gif-to-sprite-converter_2
+      name: Player_Idle_3
       rect:
         serializedVersion: 2
         x: 128
@@ -160,7 +160,7 @@ TextureImporter:
         width: 64
         height: 128
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -183,9 +183,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Sprite-1001-ezgif.com-gif-to-sprite-converter_0: -1916088750
-      Sprite-1001-ezgif.com-gif-to-sprite-converter_1: 138252991
-      Sprite-1001-ezgif.com-gif-to-sprite-converter_2: 835811516
+      Player_Idle_1: -1916088750
+      Player_Idle_2: 138252991
+      Player_Idle_3: 835811516
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

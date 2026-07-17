@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 /// <summary>수평 이동, 바닥 감지, 기본 점프와 도깨비 이단 점프를 담당합니다.</summary>
@@ -10,6 +10,7 @@ public sealed class PlayerMove : MonoBehaviour
     [SerializeField] private Vector2 groundCheckSize = new Vector2(.5f, .1f);
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private PlayerCurrent playerCurrent;
+    [SerializeField] private Animator animator;
 
     [HideInInspector] public int additionalJumpCount;
     private int currentAdditionalJumpCount;
@@ -55,6 +56,11 @@ public sealed class PlayerMove : MonoBehaviour
         if (Mathf.Abs(input.x) > .01f) SetFacingDirection(input.x > 0f ? 1 : -1);
 
         if (IsGrounded()) currentAdditionalJumpCount = additionalJumpCount;
+    }
+
+    private void Update()
+    {
+        animator.SetFloat("Speed", Mathf.Abs(MoveInput.x));
     }
 
     /// <summary>
