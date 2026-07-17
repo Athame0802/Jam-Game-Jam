@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 /// <summary>수평 이동, 바닥 감지, 기본 점프와 도깨비 이단 점프를 담당합니다.</summary>
@@ -10,6 +10,7 @@ public sealed class PlayerMove : MonoBehaviour
     [SerializeField] private Vector2 groundCheckSize = new Vector2(.5f, .1f);
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private PlayerCurrent playerCurrent;
+    [SerializeField] private Animator animator;
 
     [HideInInspector] public int additionalJumpCount;
     private int currentAdditionalJumpCount;
@@ -57,6 +58,12 @@ public sealed class PlayerMove : MonoBehaviour
         if (IsGrounded()) currentAdditionalJumpCount = additionalJumpCount;
     }
 
+    private void Update()
+    {
+        animator.SetFloat("Speed", Mathf.Abs(MoveInput.x));
+        animator.SetFloat("VerticalSpeed", body.velocity.y);
+    }
+
     /// <summary>
     /// 플레이어 루트의 x축 스케일을 반전시켜 플레이어와 모든 자식 오브젝트가
     /// 이동 방향을 함께 바라보게 합니다.
@@ -83,7 +90,9 @@ public sealed class PlayerMove : MonoBehaviour
     private bool IsGrounded()
     {
         if (groundCheck == null) return false;
-        return Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer) != null;
+        bool isGrounded = Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer) != null;
+        animator.SetBool("IsGrounded", isGrounded);
+        return isGrounded;
     }
 
     private void OnSkillChanged(Skill skill, bool active)
