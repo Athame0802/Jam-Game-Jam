@@ -849,19 +849,18 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 30
+    m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 1
-    m_MinSize: 12
-    m_MaxSize: 30
+    m_MinSize: 14
+    m_MaxSize: 26
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text: "\uC870\uC791 \uC548\uB0B4\n\nA / D   \uC774\uB3D9\nSPACE   \uC810\uD504\n\uB9C8\uC6B0\uC2A4
-    \uC67C\uCABD   \uACF5\uACA9\nF   \uD68C\uD53C\n\n\uD074\uB9AD\uD558\uBA74 \uB2EB\uD799\uB2C8\uB2E4"
+    m_LineSpacing: 1.05
+  m_Text: "조작 안내\n\nA / D  좌우 이동\nSPACE  점프 · 공중에서 다시 누르면 2단 점프\n마우스 좌클릭  전방 공격\nF  공격 직전 백스텝 회피 · 성공 시 다음 공격 1.5배\nSHIFT  바라보는 방향으로 대시\nR  장승 박치기 · 금이 간 벽 파괴\nE  상점·문·이동 불꽃과 상호작용\n\n화면을 클릭하면 닫힙니다"
 --- !u!222 &562216875
 CanvasRenderer:
   m_ObjectHideFlags: 0
