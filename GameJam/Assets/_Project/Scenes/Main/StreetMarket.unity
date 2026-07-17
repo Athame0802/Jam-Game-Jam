@@ -1306,6 +1306,17 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 6310098848961491669, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
   m_PrefabInstance: {fileID: 7898177355384184836}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &496162193 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 622119626355720558, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+  m_PrefabInstance: {fileID: 7898177355384184836}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38531cf1b1372d5468b7bcf4e4975952, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!61 &496162196 stripped
 BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 4000710420044376610, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
@@ -4455,8 +4466,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7fd3970f9a165fc4bb2cc248ee7b0933, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   health: 30
   soulPointReward: 10
   speed: 2
@@ -4486,8 +4497,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e181ceaf0f30ca241aec2f1b21f76d37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   damage: 10
   preAttackDelay: 0.6
   attackCooldown: 1.2
@@ -4519,7 +4530,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_WarningMessage: 
+  m_WarningMessage:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -4561,8 +4572,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 195c3d2e38062704db46c4e5cbfc2b38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   outlineColor: {r: 1, g: 0, b: 0, a: 1}
   thickness: 2
   includeDiagonals: 1
