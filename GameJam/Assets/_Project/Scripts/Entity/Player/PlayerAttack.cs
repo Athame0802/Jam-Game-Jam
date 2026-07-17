@@ -10,6 +10,9 @@ public sealed class PlayerAttack : MonoBehaviour
     [SerializeField] private Vector2 attackSize = Vector2.one;
     [SerializeField] private LayerMask enemyLayer;
 
+    /// <summary>도깨비불 스킬 배율까지 적용된 현재 최종 공격력입니다.</summary>
+    public int CurrentDamage => Mathf.RoundToInt(damage * damageMultiplier);
+
     private void OnEnable()
     {
         if (InputManager.Instance != null) InputManager.Instance.AttackPressed += Attack;
@@ -34,7 +37,7 @@ public sealed class PlayerAttack : MonoBehaviour
     {
         Vector2 center = attackPosition != null ? attackPosition.position : transform.position;
         Collider2D[] hits = Physics2D.OverlapBoxAll(center, attackSize, 0f, enemyLayer);
-        int finalDamage = Mathf.RoundToInt(damage * damageMultiplier);
+        int finalDamage = CurrentDamage;
         foreach (Collider2D hit in hits)
             if (hit.TryGetComponent(out IDamageable target)) target.TakeDamage(finalDamage);
     }
