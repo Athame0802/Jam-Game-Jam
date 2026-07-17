@@ -12,8 +12,10 @@ public class WarriorSoul : EnemyAttackTelegraphTest
     {
         isAttacking = true;
         IsEvadeWindowOpen = true;
+        animator.SetTrigger("PreAttack");
 
         yield return new WaitForSeconds(preAttackDelay);
+        animator?.SetTrigger("Attack");
 
         float elapsedTime = 0f;
         bool hasDamagedPlayer = false;
