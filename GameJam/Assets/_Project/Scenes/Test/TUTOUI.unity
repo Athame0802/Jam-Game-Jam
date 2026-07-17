@@ -216,7 +216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19bd35301eb76f2499432216c4ab5b85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
+  player: {fileID: 396371455}
   playerCollider: {fileID: 0}
   detectionCollider: {fileID: 1019113102}
   activationDistance: 0.5
@@ -430,11 +430,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 326496364}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 359b3f2711e051d45ba301b7f3031e28, type: 3}
+  m_Script: {fileID: 11500000, guid: 63b7231bb5ee9b042ac60f11c6932a91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionUI: {fileID: 1019773788}
-  interactionGuide: {fileID: 0}
+  shopCanvas: {fileID: 1019773791}
 --- !u!1 &329673485
 GameObject:
   m_ObjectHideFlags: 0
@@ -593,6 +592,11 @@ MonoBehaviour:
   outlineColor: {r: 0, g: 0, b: 0, a: 1}
   thickness: 1
   includeDiagonals: 1
+--- !u!4 &396371455 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+  m_PrefabInstance: {fileID: 396371445}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &396371456
 MonoBehaviour:
   m_ObjectHideFlags: 0
