@@ -304,7 +304,7 @@ Transform:
   m_GameObject: {fileID: 91207311}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.516452, y: -1.34673, z: -10}
+  m_LocalPosition: {x: -9.90534, y: -2.13023, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -584,24 +584,27 @@ MonoBehaviour:
   soulPointReward: 10
   speed: 2
   attackCooldown: 1
-  attackPosition: {fileID: 0}
+  attackPosition: {fileID: 1811737361}
   attackRange: {x: 1, y: 1}
-  playerCurrent: {fileID: 0}
-  playerHealth: {fileID: 0}
+  playerCurrent: {fileID: 11400000, guid: 77bb22796b791da40873a3ec4c555ecf, type: 2}
+  playerHealth: {fileID: 786926320}
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   detectionDistance: 6
   detectionMask:
     serializedVersion: 2
-    m_Bits: 0
-  spriteRenderer: {fileID: 0}
+    m_Bits: 256
+  detectionRayCount: 7
+  detectionArcAngle: 90
+  spriteRenderer: {fileID: 135969958}
   groundAheadCheck: {fileID: 0}
   groundCheckForwardDistance: 0.5
   groundCheckDownDistance: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 1024
+  turnGroundCheckDelay: 0.2
 --- !u!1 &203714537
 GameObject:
   m_ObjectHideFlags: 0
@@ -655,8 +658,8 @@ MonoBehaviour:
   m_StreamingVersion: 20170927
   m_Priority: 10
   m_StandbyUpdate: 2
-  m_LookAt: {fileID: 0}
-  m_Follow: {fileID: 0}
+  m_LookAt: {fileID: 786926325}
+  m_Follow: {fileID: 786926325}
   m_Lens:
     FieldOfView: 40
     OrthographicSize: 5
@@ -885,6 +888,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1155868734054578807, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14.07
@@ -930,6 +937,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+--- !u!114 &786926320 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 622119626355720558, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+  m_PrefabInstance: {fileID: 729276183}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38531cf1b1372d5468b7bcf4e4975952, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &786926325 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
+  m_PrefabInstance: {fileID: 729276183}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1156445942
 GameObject:
   m_ObjectHideFlags: 0

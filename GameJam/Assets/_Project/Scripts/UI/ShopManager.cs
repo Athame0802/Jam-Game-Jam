@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +9,7 @@ public sealed class ShopManager : MonoBehaviour
     [SerializeField] private GameObject[] soldIndicators = new GameObject[5];
     [SerializeField] private Button[] purchaseButtons = new Button[5];
     [SerializeField] private GameObject shopCanvas;
+    [SerializeField] private GameObject basicUICanvas;
     [SerializeField] private GameObject insufficientPointsCanvas;
     [SerializeField] private PlayerCurrent playerCurrent;
     [SerializeField, Min(0f)] private float warningDuration = 2f;
@@ -31,8 +32,12 @@ public sealed class ShopManager : MonoBehaviour
     /// <summary>상점 열림 여부와 구매한 스킬 상태를 Canvas, 버튼, 판매 표시에 반영합니다.</summary>
     public void RefreshUI()
     {
-        if (shopCanvas != null) shopCanvas.SetActive(isShopOpen);
+        if (shopCanvas != null && basicUICanvas != null) {
+            shopCanvas.SetActive(isShopOpen);
+            basicUICanvas.SetActive(!isShopOpen);
+        }
         if (!isShopOpen || playerCurrent == null) return;
+
 
         int count = System.Enum.GetValues(typeof(Skill)).Length;
         for (int i = 0; i < count; i++)
