@@ -382,8 +382,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4246833e2f3c43c497020e361dc4f7a6, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   wallRenderers:
   - {fileID: 179720976}
   wallColliders:
@@ -862,7 +862,7 @@ Transform:
   m_GameObject: {fileID: 604671693}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.07, y: -2.71, z: -10}
+  m_LocalPosition: {x: -14.07, y: -1.88, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -952,7 +952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.71
+      value: -1.88
       objectReference: {fileID: 0}
     - target: {fileID: 7410610330353610571, guid: 6f2237b1db83bf0468f5fd0c6bd4b225, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3756,7 +3756,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5906465732858241885, guid: 61af7d4b80a0e63458500acb5191ae36, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 117.5
+      value: 111.4
       objectReference: {fileID: 0}
     - target: {fileID: 5906465732858241885, guid: 61af7d4b80a0e63458500acb5191ae36, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4583,7 +4583,7 @@ Camera:
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 1.453125
+  orthographic size: 4.21875
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -4608,7 +4608,7 @@ Transform:
   m_GameObject: {fileID: 1710293677}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.07, y: -2.71, z: -10}
+  m_LocalPosition: {x: -9.136024, y: -1.7135199, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4803,8 +4803,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e68405ac1494c2ab95c492b0a190f79, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   destinationSceneName: RoyalResidence
   destinationBuildIndex: 0
   playerLayer:

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class DashAfterimage : MonoBehaviour
@@ -7,6 +7,7 @@ public class DashAfterimage : MonoBehaviour
     [SerializeField] private float createDuration = 0.25f;
     [SerializeField] private float createInterval = 0.04f;
     [SerializeField] private float fadeDuration = 0.35f;
+    [SerializeField] private PlayerCurrent playerCurrent;
 
     [Tooltip("색상 창의 A 값으로 알파(투명도)를 설정합니다.")]
     [SerializeField] private Color ghostColor =
@@ -20,6 +21,7 @@ public class DashAfterimage : MonoBehaviour
 
     private void Update()
     {
+        if (!playerCurrent.IsSkillActive(Skill.Dash)) return;
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             TryCreateAfterimages();

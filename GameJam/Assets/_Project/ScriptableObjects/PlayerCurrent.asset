@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4da8bb7886cc4a479a81447914629e0, type: 3}
   m_Name: PlayerCurrent
   m_EditorClassIdentifier: 
-  soulPoints: 0
-  activeSkills: 0000000000
+  _soulPoints: 170
+  activeSkills: 0101010101

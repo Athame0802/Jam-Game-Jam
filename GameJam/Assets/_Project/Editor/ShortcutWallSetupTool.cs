@@ -13,6 +13,9 @@ public static class ShortcutWallSetupTool
     [InitializeOnLoadMethod]
     private static void SetupAfterCompile()
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+
         if (SessionState.GetBool(SessionKey, false))
             return;
 
@@ -21,6 +24,9 @@ public static class ShortcutWallSetupTool
 
     private static void TryAutomaticSetup()
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+
         GameObject target = GameObject.Find(TargetName);
         if (target == null)
             return;
@@ -32,6 +38,12 @@ public static class ShortcutWallSetupTool
     [MenuItem("Tools/Game Jam/Setup Selected Shortcut Wall")]
     private static void SetupSelected()
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            Debug.LogWarning("Shortcut Wall 설정은 플레이 모드가 아닐 때만 실행할 수 있습니다.");
+            return;
+        }
+
         if (Selection.activeGameObject == null)
         {
             Debug.LogWarning("숏컷 벽으로 설정할 오브젝트를 Hierarchy에서 선택하세요.");
@@ -43,6 +55,9 @@ public static class ShortcutWallSetupTool
 
     private static void Setup(GameObject wallObject)
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || wallObject == null)
+            return;
+
         Undo.RegisterFullObjectHierarchyUndo(wallObject, "Setup Shortcut Wall");
 
         int weakBlockLayer = LayerMask.NameToLayer("WeakBlock");
@@ -81,7 +96,8 @@ public static class ShortcutWallSetupTool
         wallSerialized.ApplyModifiedPropertiesWithoutUndo();
 
         EditorUtility.SetDirty(wallObject);
-        EditorSceneManager.MarkSceneDirty(wallObject.scene);
+        if (wallObject.scene.IsValid() && wallObject.scene.isLoaded)
+            EditorSceneManager.MarkSceneDirty(wallObject.scene);
         Selection.activeGameObject = wallObject;
         SceneView.RepaintAll();
 

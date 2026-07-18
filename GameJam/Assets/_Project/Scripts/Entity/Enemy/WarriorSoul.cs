@@ -4,12 +4,14 @@ using UnityEngine;
 
 public class WarriorSoul : EnemyAttackTelegraphTest
 {
+    [SerializeField] private EnemyBase eb;
     [SerializeField] private float dashDuration;
     [SerializeField] private float dashSpeed;
     [SerializeField] private Rigidbody2D body;
 
     protected override IEnumerator AttackRoutine()
     {
+        eb.is37 = true;
         isAttacking = true;
         IsEvadeWindowOpen = true;
         animator.SetTrigger("PreAttack");

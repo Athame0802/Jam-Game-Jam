@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -60,6 +60,24 @@ public sealed class BossEnemy : MonoBehaviour, IDamageable
     {
         currentHealth = maxHealth;
         groundPosition = transform.position;
+        EnsureDamageCollider();
+    }
+
+    /// <summary>
+    /// 보스가 PlayerAttack의 OverlapBox에 감지될 수 있도록 Collider2D가 없으면 자동 생성합니다.
+    /// </summary>
+    private void EnsureDamageCollider()
+    {
+        if (GetComponent<Collider2D>() != null)
+            return;
+
+        BoxCollider2D generatedCollider = gameObject.AddComponent<BoxCollider2D>();
+        SpriteRenderer bossRenderer = GetComponent<SpriteRenderer>();
+        if (bossRenderer != null && bossRenderer.sprite != null)
+        {
+            generatedCollider.size = bossRenderer.sprite.bounds.size;
+            generatedCollider.offset = bossRenderer.sprite.bounds.center;
+        }
     }
 
     private void OnEnable()
@@ -116,7 +134,7 @@ public sealed class BossEnemy : MonoBehaviour, IDamageable
             HandEnemy selectedHand = availableHands[randomIndex];
             availableHands[randomIndex] = availableHands[index];
             availableHands[index] = selectedHand;
-            selectedHand.Attack();
+            selectedHand.Warning();
         }
     }
 
@@ -234,7 +252,7 @@ public sealed class BossEnemy : MonoBehaviour, IDamageable
         foreach (HandEnemy hand in hands)
         {
             if (hand != null)
-                hand.SetAttackActive(false);
+                hand.CancelAttack();
         }
     }
 
@@ -245,6 +263,7 @@ public sealed class BossEnemy : MonoBehaviour, IDamageable
 
         isDead = true;
         DeactivateAllHands();
+        GameManager.Instance.LoadNextStage();
         Destroy(gameObject);
     }
 

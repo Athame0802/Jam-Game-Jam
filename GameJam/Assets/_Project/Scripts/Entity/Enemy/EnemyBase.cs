@@ -27,6 +27,8 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     [SerializeField] protected LayerMask groundLayer = 1 << 10; // 프로젝트의 기본 Ground 레이어
     [SerializeField, Min(0f)] protected float turnGroundCheckDelay = .2f;
 
+    public bool is37 = false;
+
     protected Rigidbody2D Body { get; private set; }
     protected Transform Player { get; private set; }
     public Vector2 LookDirection { get; private set; } = Vector2.right;
@@ -57,6 +59,8 @@ public abstract class EnemyBase : MonoBehaviour, IDamageableWithPopup
     /// <summary>플레이어를 추적하거나 순찰하며 공격 범위에 들어오면 공격을 요청합니다.</summary>
     protected virtual void FixedUpdate()
     {
+        if (is37) return;
+
         if (attackTelegraph != null && attackTelegraph.isAttacking) return;
 
         if (isDead) return;
