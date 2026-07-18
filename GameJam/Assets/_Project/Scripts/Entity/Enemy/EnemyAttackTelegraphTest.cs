@@ -25,9 +25,36 @@ public abstract class EnemyAttackTelegraphTest : MonoBehaviour
 
     public bool IsEvadeWindowOpen { get; protected set; }
 
+    protected virtual void Awake()
+    {
+        ResolveAttackReferences();
+    }
+
+    /// <summary>
+    /// 병합이나 프리팹 복제 과정에서 공격 참조가 비어 있어도 현재 적 오브젝트를 기준으로 복구합니다.
+    /// </summary>
+    protected void ResolveAttackReferences()
+    {
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (attackDetectPosition == null)
+            attackDetectPosition = attackPosition;
+
+        if (playerLayer.value == 0)
+        {
+            int playerLayerIndex = LayerMask.NameToLayer("Player");
+            if (playerLayerIndex >= 0)
+                playerLayer = 1 << playerLayerIndex;
+        }
+    }
+
     private void FixedUpdate()
     {
         if (!attackAutomatically || isAttacking) return;
+
+        ResolveAttackReferences();
+        if (playerLayer.value == 0) return;
 
         Vector2 center = attackDetectPosition != null ? attackDetectPosition.position : transform.position;
         if (Physics2D.OverlapBox(center, attackDetectRange, 0f, playerLayer) != null)
@@ -37,6 +64,7 @@ public abstract class EnemyAttackTelegraphTest : MonoBehaviour
     public void Attack()
     {
         if (isAttacking) return;
+        ResolveAttackReferences();
         StartCoroutine(AttackRoutine());
     }
 

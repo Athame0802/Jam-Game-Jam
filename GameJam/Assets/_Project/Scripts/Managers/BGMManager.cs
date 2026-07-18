@@ -125,7 +125,6 @@ public sealed class BGMManager : MonoBehaviour
     {
         switch (sceneName)
         {
-            case "Tutorial":
             case "PondGarden":
             case "BanquetHall":
             case "RoyalResidence":

@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// PlayerAttack의 공격 실행 이벤트를 감지해
@@ -8,19 +10,13 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public sealed class PlayerAttackSFX : MonoBehaviour
 {
-    [Header("Attack Component")]
-    [Tooltip("감지할 PlayerAttack입니다. 같은 오브젝트에 있으면 자동으로 찾습니다.")]
+    [Header("Attack")]
     [SerializeField] private PlayerAttack playerAttack;
 
-    [Header("Attack SFX")]
-    [Tooltip("공격할 때 재생할 효과음입니다.")]
-    [SerializeField] private AudioClip attackClip;
-
-    [SerializeField, Range(0f, 1f)]
-    private float volume = 1f;
-
-    [Header("Audio Source")]
-    [Tooltip("효과음을 출력할 AudioSource입니다. 비워두면 자동으로 찾습니다.")]
+    [Header("SFX")]
+    [FormerlySerializedAs("attackClip")]
+    [SerializeField] private AudioClip dokkebiFireClip;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
     [SerializeField] private AudioSource audioSource;
 
     [Header("Weapon Glow")]
@@ -58,8 +54,7 @@ public sealed class PlayerAttackSFX : MonoBehaviour
 
     private void Awake()
     {
-        if (playerAttack == null)
-            playerAttack = GetComponent<PlayerAttack>();
+        FindPlayerAttack();
 
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
@@ -84,15 +79,23 @@ public sealed class PlayerAttackSFX : MonoBehaviour
         }
     }
 
+    private void FindPlayerAttack()
+    {
+        if (playerAttack != null)
+            return;
+
+        playerAttack = GetComponent<PlayerAttack>();
+
+        if (playerAttack == null)
+            playerAttack = GetComponentInParent<PlayerAttack>();
+    }
+
     private void OnEnable()
     {
+        FindPlayerAttack();
         if (playerAttack == null)
         {
-            Debug.LogWarning(
-                $"{name}: PlayerAttack이 연결되지 않았습니다.",
-                this
-            );
-
+            Debug.LogWarning($"{name}: PlayerAttack을 찾지 못했습니다.", this);
             return;
         }
 
@@ -109,6 +112,11 @@ public sealed class PlayerAttackSFX : MonoBehaviour
 
     private void PlayAttackEffect()
     {
+        // 일반 공격음은 PlayerAttack의 SoundManager 호출에서 재생합니다.
+        // 이 컴포넌트의 추가 연출은 도깨비불이 활성화된 공격에만 사용합니다.
+        if (playerAttack == null || !playerAttack.IsDokkebiFireActive)
+            return;
+
         PlaySound();
 
         // 연속 발동하면 이전 연출을 중단하고 처음부터 다시 시작합니다.
@@ -120,10 +128,10 @@ public sealed class PlayerAttackSFX : MonoBehaviour
 
     private void PlaySound()
     {
-        if (attackClip == null)
+        if (dokkebiFireClip == null)
         {
             Debug.LogWarning(
-                $"{name}: Attack Clip이 지정되지 않았습니다.",
+                $"{name}: Dokkebi Fire Clip이 지정되지 않았습니다.",
                 this
             );
 
@@ -140,7 +148,7 @@ public sealed class PlayerAttackSFX : MonoBehaviour
             return;
         }
 
-        audioSource.PlayOneShot(attackClip, volume);
+        audioSource.PlayOneShot(dokkebiFireClip, volume);
     }
 
     private IEnumerator PlayVisualEffect()

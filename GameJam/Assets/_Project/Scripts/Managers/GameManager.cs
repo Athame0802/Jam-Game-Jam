@@ -7,7 +7,7 @@ public sealed class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField, Min(0)] private int outerPalaceSceneIndex = 2;
-    [SerializeField, Min(0)] private int pondGardenSceneIndex = 4;
+    [SerializeField, Min(0)] private int pondGardenSceneIndex = 3;
     private bool isLoadingScene;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
