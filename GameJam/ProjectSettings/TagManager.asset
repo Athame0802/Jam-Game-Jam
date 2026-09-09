@@ -12,12 +12,12 @@ TagManager:
   - Water
   - UI
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Enemy
+  - Player
+  - WeakBlock
+  - Ground
+  - Props
+  - NoCollider
   - 
   - 
   - 

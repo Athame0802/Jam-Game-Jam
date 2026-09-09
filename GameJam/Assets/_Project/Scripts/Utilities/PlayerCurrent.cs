@@ -1,17 +1,25 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerCurrent", menuName = "Game/Player Current")]
 /// <summary>플레이어의 영혼 포인트와 구매한 스킬 상태를 씬과 별개로 보관하는 데이터 에셋입니다.</summary>
 public sealed class PlayerCurrent : ScriptableObject
 {
-    [SerializeField, Min(0)] private int soulPoints;
+    [SerializeField, Min(0)] private int _soulPoints;
     [SerializeField] private bool[] activeSkills = new bool[Enum.GetValues(typeof(Skill)).Length];
+    public event Action OnSoulPointChanged;
 
     public int SoulPoints
     {
-        get => soulPoints;
-        set => soulPoints = Mathf.Max(0, value);
+        get => _soulPoints;
+        set
+        {
+            int clampedValue = Mathf.Clamp(value, 0, 99999);
+            if (_soulPoints == clampedValue) return;
+
+            _soulPoints = clampedValue;
+            OnSoulPointChanged?.Invoke();
+        }
     }
 
     public event Action<Skill, bool> OnSkillActiveChanged;
@@ -34,6 +42,20 @@ public sealed class PlayerCurrent : ScriptableObject
         if (activeSkills[index] == active) return;
         activeSkills[index] = active;
         OnSkillActiveChanged?.Invoke(skill, active);
+    }
+
+    /// <summary>새 게임을 시작할 때 이전 플레이의 혼과 구매한 증강을 모두 초기화합니다.</summary>
+    public void ResetProgress()
+    {
+        EnsureArraySize();
+        SoulPoints = 0;
+
+        for (int index = 0; index < activeSkills.Length; index++)
+        {
+            if (!activeSkills[index]) continue;
+            activeSkills[index] = false;
+            OnSkillActiveChanged?.Invoke((Skill)index, false);
+        }
     }
 
     private void EnsureArraySize()
